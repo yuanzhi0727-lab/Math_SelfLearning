@@ -29,7 +29,7 @@ body{font-family:"Noto Sans TC",system-ui,sans-serif;background:var(--bg);color:
   font-size:18px;line-height:1.65;-webkit-text-size-adjust:100%}
 .deck{max-width:1180px;margin:0 auto;padding:18px 16px 100px}
 .slide{display:none;background:var(--paper);border:1px solid var(--line);border-radius:20px;
-  padding:clamp(22px,4.5vw,52px);min-height:calc(100dvh - 134px);box-shadow:0 10px 34px rgba(10,30,45,.08)}
+  padding:clamp(22px,4.5vw,52px);min-height:calc(100dvh - 196px);box-shadow:0 10px 34px rgba(10,30,45,.08)}
 .slide.active{display:block;animation:in .28s ease}
 @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.slide.active{animation:none}}
@@ -91,6 +91,40 @@ figure.graph>svg{width:100%;max-width:230px;height:auto;display:block;margin:0 a
 .show-v .vline,.show-v .hit{opacity:1}
 .axlab{fill:var(--muted);font-size:13px;font-style:italic;font-family:Georgia,serif}
 
+
+.quiz-instruction{font-weight:700;color:var(--teal);margin-bottom:12px}
+figure.graph{position:relative}
+figure.graph.selectable{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;
+  transition:border-color .15s,background .15s,box-shadow .15s}
+figure.graph.selectable:hover{border-color:var(--teal)}
+figure.graph.selectable:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+figure.graph.selected{border-color:var(--teal);background:var(--teal-soft);
+  box-shadow:0 0 0 2px var(--teal)}
+figure.graph.selected figcaption{color:var(--teal)}
+.pick-badge{display:none;position:absolute;top:8px;right:8px;background:var(--teal);color:#fff;
+  font-size:14px;font-weight:900;border-radius:999px;padding:2px 12px;z-index:1}
+@media (prefers-color-scheme:dark){.pick-badge{color:#0b1c22}}
+figure.graph.selected .pick-badge{display:block}
+.graphs.locked figure.graph.selectable{cursor:default}
+.graph-feedback{display:none;font-size:15px;font-weight:700;line-height:1.45;margin-top:2px}
+figure.graph.graded .graph-feedback{display:block}
+figure.graph.is-correct{border-color:var(--green);background:var(--green-soft);box-shadow:0 0 0 2px var(--green)}
+figure.graph.is-correct figcaption,figure.graph.is-correct .graph-feedback{color:var(--green)}
+figure.graph.is-correct .pick-badge{background:var(--green)}
+figure.graph.is-wrong{border-color:var(--red);background:var(--red-soft);box-shadow:0 0 0 2px var(--red)}
+figure.graph.is-wrong figcaption,figure.graph.is-wrong .graph-feedback{color:var(--red)}
+figure.graph.is-wrong .pick-badge{background:var(--red)}
+figure.graph.is-missed{border-color:var(--amber);border-style:dashed;background:var(--amber-soft);
+  box-shadow:0 0 0 2px var(--amber)}
+figure.graph.is-missed figcaption,figure.graph.is-missed .graph-feedback{color:var(--amber)}
+figure.graph.is-right-reject .graph-feedback{color:var(--green)}
+.btn:disabled{opacity:.55;cursor:default}
+.quiz-msg{min-height:1.65em;font-weight:700;color:var(--red)}
+.quiz-result{background:var(--teal-soft);border-radius:14px;padding:16px 22px;margin:14px 0;
+  font-size:clamp(17px,2.4vw,20px)}
+.quiz-result.all-correct{background:var(--green-soft)}
+.quiz-result[hidden]{display:none}
+
 .diag{margin-top:24px;background:var(--red-soft);border-radius:14px;padding:18px 22px}
 .diag h3{color:var(--red)}
 .diag p{font-size:16px;color:var(--muted)}
@@ -117,6 +151,43 @@ nav.bar .dots button{border:none;min-width:36px;min-height:36px;width:36px;heigh
 .dots button[aria-current="true"] i{background:var(--teal);width:26px;border-radius:99px}
 .pageno{color:var(--muted);font-weight:700;font-size:15px;min-width:44px;text-align:center}
 
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.progress{height:5px;background:var(--line)}
+.progress-fill{height:100%;width:0;background:var(--green);transition:width .3s ease}
+@media (prefers-reduced-motion:reduce){.progress-fill{transition:none}}
+.topbar-inner{max-width:1180px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;
+  justify-content:space-between;gap:12px}
+.stage{font-size:16px;font-weight:700;color:var(--muted);line-height:1.4}
+.stage b{color:var(--navy)}
+.stage .pg{white-space:nowrap}
+.toc-wrap{position:relative;flex:none}
+#tocBtn{font:inherit;font-weight:700;font-size:16px;cursor:pointer;min-height:44px;
+  border-radius:999px;border:2px solid var(--teal);background:var(--paper);color:var(--teal);padding:8px 18px}
+#tocBtn:hover{background:var(--teal-soft)}
+#tocBtn[aria-expanded="true"]{background:var(--teal);color:#fff}
+@media (prefers-color-scheme:dark){#tocBtn[aria-expanded="true"]{color:#0b1c22}}
+.toc-menu{position:absolute;right:0;top:calc(100% + 10px);width:min(340px,calc(100vw - 24px));
+  background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:8px;
+  box-shadow:0 18px 44px rgba(10,30,45,.18)}
+.toc-menu[hidden]{display:none}
+.toc-menu button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;
+  font-size:17px;font-weight:700;color:var(--ink);background:none;border:none;border-radius:10px;
+  padding:11px 14px;cursor:pointer;min-height:48px}
+.toc-menu button:hover{background:var(--teal-soft)}
+.toc-menu button .no{flex:none;width:30px;height:30px;border-radius:50%;background:var(--teal-soft);
+  color:var(--teal);font-weight:900;display:grid;place-items:center;font-size:15px}
+.toc-menu button[aria-current="true"]{background:var(--teal-soft);color:var(--teal)}
+.toc-menu button[aria-current="true"] .no{background:var(--teal);color:#fff}
+@media (prefers-color-scheme:dark){.toc-menu button[aria-current="true"] .no{color:#0b1c22}}
+.toc-menu button .cur{margin-left:auto;font-size:14px;font-weight:700;white-space:nowrap}
+.outline li.linkable{padding:0}
+.outline-btn{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;font:inherit;
+  color:inherit;background:none;border:none;border-radius:14px;padding:16px 18px;cursor:pointer;min-height:44px}
+.outline li.linkable:hover{border-color:var(--teal);background:var(--teal-soft)}
+.outline .go{margin-left:auto;color:var(--teal);font-weight:900;font-size:19px;line-height:1.4}
+.outline .soon{margin-left:auto;flex:none;background:var(--amber-soft);color:var(--amber);
+  font-size:14px;font-weight:700;border-radius:999px;padding:2px 12px;white-space:nowrap}
+
 .plot{border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-align:center}
 .plot>svg{width:100%;max-width:420px;height:auto;display:block;margin:0 auto}
 .grid{stroke:var(--line);stroke-width:1}
@@ -137,9 +208,6 @@ nav.bar .dots button{border:none;min-width:36px;min-height:36px;width:36px;heigh
 .pcard .pq{font-size:19px;font-weight:700;margin-bottom:10px}
 .pcard .btn{padding:7px 16px;min-height:40px;font-size:15px}
 .pcard .answer{margin:12px 0 2px;padding:12px 16px;font-size:16px}
-.rules{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
-.rule{border:1px solid var(--line);border-radius:14px;padding:14px 18px}
-.rule b{color:var(--navy)}
 .shiftfig{text-align:center}
 .shiftfig>svg{width:100%;max-width:440px;height:auto;display:block;margin:0 auto}
 .curve-old{fill:none;stroke:var(--axis);stroke-width:2.6;stroke-dasharray:7 6;stroke-linecap:round}
@@ -148,8 +216,8 @@ nav.bar .dots button{border:none;min-width:36px;min-height:36px;width:36px;heigh
 @media (max-width:760px){
   body{font-size:17px}
   .deck{padding:10px 10px 100px}
-  .slide{border-radius:16px;min-height:calc(100dvh - 122px)}
-  .outline,.cols,.checks,.practice,.rules{grid-template-columns:1fr}
+  .slide{border-radius:16px;min-height:calc(100dvh - 190px)}
+  .outline,.cols,.checks,.practice{grid-template-columns:1fr}
   .graphs{grid-template-columns:1fr 1fr}
   figure.graph:last-child{grid-column:1/-1}
   figure.graph:last-child>svg{max-width:200px}
@@ -157,9 +225,12 @@ nav.bar .dots button{border:none;min-width:36px;min-height:36px;width:36px;heigh
   nav.bar button{min-width:0;padding:8px 12px;font-size:15px}
   nav.bar .dots button{width:30px;min-width:30px;padding:0}
   .pageno{display:none}
+  .topbar-inner{padding:8px 10px}
+  .stage{font-size:15px}
+  #tocBtn{padding:8px 14px;font-size:15px}
 }
 @media print{
-  nav.bar{display:none}
+  nav.bar,.topbar{display:none}
   .slide{display:block!important;min-height:auto;box-shadow:none;page-break-after:always;margin-bottom:16px}
   .answer,.diag-result{display:block!important}
   .vline,.hit{opacity:1}
@@ -167,6 +238,19 @@ nav.bar .dots button{border:none;min-width:36px;min-height:36px;width:36px;heigh
 </style>
 </head>
 <body>
+<header class="topbar">
+  <div class="progress" id="progressBar" role="progressbar" aria-label="學習進度" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+  <div class="topbar-inner">
+    <p class="stage" id="stageLabel" aria-live="polite"></p>
+    <div class="toc-wrap" id="tocWrap">
+      <button id="tocBtn" aria-haspopup="true" aria-expanded="false" aria-controls="tocMenu">☰ 目錄</button>
+      <nav class="toc-menu" id="tocMenu" aria-label="目錄" hidden></nav>
+    </div>
+  </div>
+</header>
+
 <main class="deck">
 
 <section class="slide cover" aria-label="封面">
@@ -174,10 +258,10 @@ nav.bar .dots button{border:none;min-width:36px;min-height:36px;width:36px;heigh
   <h1><span class="unit">單元 9</span><br>一次與二次函數</h1>
   <p class="sub">這一單元從「什麼是函數」出發，先看懂一次函數的直線圖形，再進入二次函數的拋物線。</p>
   <ul class="outline">
-    <li><span class="no">1</span><div><b>函數的定義</b><span>唯一確定、一對一與一對多、鉛直線檢驗</span></div></li>
-    <li><span class="no">2</span><div><b>一次函數</b><span>斜率與截距、直線圖形（線性函數）</span></div></li>
-    <li><span class="no">3</span><div><b>二次函數</b><span>二次函數的性質、平移、最大值與最小值</span></div></li>
-    <li><span class="no">4</span><div><b>二次函數的恆正恆負</b><span>用圖形與判別式判斷恆正、恆負</span></div></li>
+    <li class="linkable"><button class="outline-btn" data-goto="1" aria-label="前往重點 1：函數的定義"><span class="no">1</span><div><b>函數的定義</b><span>唯一確定、一對一與一對多、鉛直線檢驗</span></div><span class="go" aria-hidden="true">→</span></button></li>
+    <li class="linkable"><button class="outline-btn" data-goto="2" aria-label="前往重點 2：一次函數"><span class="no">2</span><div><b>一次函數</b><span>斜率與截距、直線圖形（線性函數）</span></div><span class="go" aria-hidden="true">→</span></button></li>
+    <li class="linkable"><button class="outline-btn" data-goto="3" aria-label="前往重點 3：二次函數"><span class="no">3</span><div><b>二次函數</b><span>二次函數的性質、平移、最大值與最小值</span></div><span class="go" aria-hidden="true">→</span></button></li>
+    <li><span class="no">4</span><div><b>二次函數的恆正恆負</b><span>用圖形與判別式判斷恆正、恆負</span></div><span class="soon">即將推出</span></li>
   </ul>
   <p class="hint">每一頁先自己想一想，再打開解答對照；卡住了就勾選不懂的小觀念，回頭補齊再重做。</p>
 </section>
@@ -197,49 +281,53 @@ nav.bar .dots button{border:none;min-width:36px;min-height:36px;width:36px;heigh
   <div class="example">
     <h3>例題 1</h3>
     <p class="q">下列圖形中，哪些表示 \(y\) 為 \(x\) 的函數？（多選）</p>
+    <p class="quiz-instruction">點選你認為是函數的圖形（可複選，再點一次取消），選好後按「送出答案」。</p>
     <div class="graphs" id="graphs">
-      <figure class="graph"><svg viewBox="0 0 160 140" role="img" aria-label="圖形1：水平線">
+      <figure class="graph selectable" data-opt="1" tabindex="0" role="checkbox" aria-checked="false" aria-label="選項 (1)：水平線"><span class="pick-badge" aria-hidden="true">✓ 已選</span><svg viewBox="0 0 160 140" role="img" aria-label="圖形1：水平線">
         <line class="axis" x1="8" y1="70" x2="150" y2="70"/><line class="axis" x1="80" y1="132" x2="80" y2="8"/>
         <text class="axlab" x="146" y="64">x</text><text class="axlab" x="86" y="16">y</text>
         <line class="curve" x1="18" y1="42" x2="142" y2="42"/>
         <line class="vline" x1="108" y1="10" x2="108" y2="130"/><circle class="hit" cx="108" cy="42" r="4.5"/>
-      </svg><figcaption>(1)</figcaption></figure>
+      </svg><figcaption>(1)<span class="graph-feedback"></span></figcaption></figure>
 
-      <figure class="graph"><svg viewBox="0 0 160 140" role="img" aria-label="圖形2：鉛直線">
+      <figure class="graph selectable" data-opt="2" tabindex="0" role="checkbox" aria-checked="false" aria-label="選項 (2)：鉛直線"><span class="pick-badge" aria-hidden="true">✓ 已選</span><svg viewBox="0 0 160 140" role="img" aria-label="圖形2：鉛直線">
         <line class="axis" x1="8" y1="70" x2="150" y2="70"/><line class="axis" x1="80" y1="132" x2="80" y2="8"/>
         <text class="axlab" x="146" y="64">x</text><text class="axlab" x="86" y="16">y</text>
         <line class="curve" x1="104" y1="14" x2="104" y2="126"/>
         <line class="vline" x1="104" y1="10" x2="104" y2="130"/>
-      </svg><figcaption>(2)</figcaption></figure>
+      </svg><figcaption>(2)<span class="graph-feedback"></span></figcaption></figure>
 
-      <figure class="graph"><svg viewBox="0 0 160 140" role="img" aria-label="圖形3：階梯狀兩段水平線段">
+      <figure class="graph selectable" data-opt="3" tabindex="0" role="checkbox" aria-checked="false" aria-label="選項 (3)：階梯狀兩段水平線段"><span class="pick-badge" aria-hidden="true">✓ 已選</span><svg viewBox="0 0 160 140" role="img" aria-label="圖形3：階梯狀兩段水平線段">
         <line class="axis" x1="8" y1="70" x2="150" y2="70"/><line class="axis" x1="80" y1="132" x2="80" y2="8"/>
         <text class="axlab" x="146" y="64">x</text><text class="axlab" x="86" y="16">y</text>
         <line class="curve" x1="18" y1="98" x2="80" y2="98"/><circle class="dot" cx="80" cy="98" r="4"/>
         <line class="curve" x1="80" y1="42" x2="142" y2="42"/><circle class="open-dot" cx="80" cy="42" r="4"/>
         <line class="vline" x1="48" y1="10" x2="48" y2="130"/><circle class="hit" cx="48" cy="98" r="4.5"/>
-      </svg><figcaption>(3)</figcaption></figure>
+      </svg><figcaption>(3)<span class="graph-feedback"></span></figcaption></figure>
 
-      <figure class="graph"><svg viewBox="0 0 160 140" role="img" aria-label="圖形4：波浪形曲線">
+      <figure class="graph selectable" data-opt="4" tabindex="0" role="checkbox" aria-checked="false" aria-label="選項 (4)：波浪形曲線"><span class="pick-badge" aria-hidden="true">✓ 已選</span><svg viewBox="0 0 160 140" role="img" aria-label="圖形4：波浪形曲線">
         <line class="axis" x1="8" y1="70" x2="150" y2="70"/><line class="axis" x1="80" y1="132" x2="80" y2="8"/>
         <text class="axlab" x="146" y="64">x</text><text class="axlab" x="86" y="16">y</text>
         <path class="curve" d="M16,86 C38,86 44,34 66,34 C88,34 92,102 114,102 C128,102 136,84 144,66"/>
         <line class="vline" x1="66" y1="10" x2="66" y2="130"/><circle class="hit" cx="66" cy="34" r="4.5"/>
-      </svg><figcaption>(4)</figcaption></figure>
+      </svg><figcaption>(4)<span class="graph-feedback"></span></figcaption></figure>
 
-      <figure class="graph"><svg viewBox="0 0 160 140" role="img" aria-label="圖形5：橢圓">
+      <figure class="graph selectable" data-opt="5" tabindex="0" role="checkbox" aria-checked="false" aria-label="選項 (5)：橢圓"><span class="pick-badge" aria-hidden="true">✓ 已選</span><svg viewBox="0 0 160 140" role="img" aria-label="圖形5：橢圓">
         <line class="axis" x1="8" y1="70" x2="150" y2="70"/><line class="axis" x1="80" y1="132" x2="80" y2="8"/>
         <text class="axlab" x="146" y="64">x</text><text class="axlab" x="86" y="16">y</text>
         <ellipse class="curve" cx="80" cy="70" rx="52" ry="36"/>
         <line class="vline" x1="80" y1="10" x2="80" y2="130"/>
         <circle class="hit" cx="80" cy="34" r="4.5"/><circle class="hit" cx="80" cy="106" r="4.5"/>
-      </svg><figcaption>(5)</figcaption></figure>
+      </svg><figcaption>(5)<span class="graph-feedback"></span></figcaption></figure>
     </div>
 
     <div class="btnrow">
       <button class="btn" id="vBtn" aria-pressed="false">畫上鉛直線檢驗</button>
-      <button class="btn solid" data-answer="ans1" aria-expanded="false">看解答</button>
+      <button class="btn solid" id="quizSubmit">送出答案</button>
+      <button class="btn" id="quizReset" hidden>重新作答</button>
     </div>
+    <p class="quiz-msg" id="quizMsg" aria-live="polite"></p>
+    <div class="quiz-result" id="quizResult" aria-live="polite" hidden></div>
     <p class="lede" id="vHint" hidden>紅色虛線是鉛直線（\(x\) 為常數），紅點是它與圖形的交點。數一數：每個圖交於幾點？圖 (2) 的鉛直線與圖形整條重合。</p>
     <div class="answer" id="ans1">
       <p class="ans">答：(1)(3)(4)</p>
@@ -479,19 +567,7 @@ nav.bar .dots button{border:none;min-width:36px;min-height:36px;width:36px;heigh
   <div class="defbox">
     平移時拋物線的<strong>形狀不變</strong>（\(a\) 不變），只有<strong>頂點位置改變</strong>。所以先寫成頂點式 \(y=a(x-h)^2+k\)，把新頂點代回去，重新寫出頂點式即可。
   </div>
-  <div class="cols" style="margin-top:16px">
-    <div>
-      <div class="rules" style="grid-template-columns:1fr;margin:0">
-        <div class="rule"><b>向右平移 \(p\) 單位</b>：頂點 \((h,\,k)\to(h+p,\,k)\)，新式 \(y=a\big(x-(h+p)\big)^2+k\)</div>
-        <div class="rule"><b>向左平移 \(p\) 單位</b>：頂點 \((h,\,k)\to(h-p,\,k)\)，新式 \(y=a\big(x-(h-p)\big)^2+k\)</div>
-        <div class="rule"><b>向上平移 \(q\) 單位</b>：頂點 \((h,\,k)\to(h,\,k+q)\)，新式 \(y=a(x-h)^2+(k+q)\)</div>
-        <div class="rule"><b>向下平移 \(q\) 單位</b>：頂點 \((h,\,k)\to(h,\,k-q)\)，新式 \(y=a(x-h)^2+(k-q)\)</div>
-      </div>
-      <ul class="tight" style="margin-top:14px">
-        <li>記法：<span class="key">左右移改 \(h\)，上下移改 \(k\)</span>，\(a\) 永遠不動。</li>
-        <li>小心：向右移時 \(h\) 變大，但括號裡是 \((x-h)\)，看起來像減得更多，這是正常的。</li>
-      </ul>
-    </div>
+  <div style="margin-top:16px">
     <figure class="shiftfig">
       <svg viewBox="0 0 320 250" role="img" aria-label="拋物線向右向下平移示意圖">
         <defs><marker id="arrowhead" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
@@ -537,7 +613,7 @@ nav.bar .dots button{border:none;min-width:36px;min-height:36px;width:36px;heigh
     <p>勾選你不懂的小觀念，按按鈕看要回頭補什麼。</p>
     <div class="checks" id="checks5">
       <label><input type="checkbox" value="平移前先配方：一般式看不出頂點，先化成頂點式找到 (h, k)，才能搬頂點。回上一頁複習配方法。">要先配方找頂點</label>
-      <label><input type="checkbox" value="左右移改 h、上下移改 k：右移 h 加、左移 h 減；上移 k 加、下移 k 減。a 不變。">左右／上下各改哪個數</label>
+      <label><input type="checkbox" value="新頂點的算法：看解答第 (2) 步，把平移量加減到原頂點的坐標上，得到新頂點；形狀不變，a 不動。">新頂點怎麼算出來</label>
       <label><input type="checkbox" value="新頂點代回頂點式：y＝a(x−新h)²＋新k。新 h＝0 時 (x−0)² 就是 x²，所以範例 6 得到 y＝2x²−7。">新頂點怎麼代回去</label>
       <label><input type="checkbox" value="選擇題快速檢查：逐一看每個選項的頂點是不是新頂點，符號最容易騙人，(x＋4)² 的頂點 x 坐標是 −4。">選項怎麼逐一檢查</label>
     </div>
@@ -559,6 +635,13 @@ nav.bar .dots button{border:none;min-width:36px;min-height:36px;width:36px;heigh
   var slides=[].slice.call(document.querySelectorAll('.slide'));
   var prev=document.getElementById('prev'), next=document.getElementById('next');
   var dots=document.getElementById('dots'), pageno=document.getElementById('pageno');
+  var stageLabel=document.getElementById('stageLabel'),
+      progressBar=document.getElementById('progressBar'),
+      progressFill=document.getElementById('progressFill'),
+      tocBtn=document.getElementById('tocBtn'),
+      tocMenu=document.getElementById('tocMenu'),
+      tocWrap=document.getElementById('tocWrap');
+  var stages=['封面','函數的定義','一次函數','二次函數的定義與性質','配方法練習','二次函數的平移'];
   var cur=0;
   slides.forEach(function(_,i){
     var b=document.createElement('button');
@@ -566,18 +649,49 @@ nav.bar .dots button{border:none;min-width:36px;min-height:36px;width:36px;heigh
     b.innerHTML='<i></i>';
     b.addEventListener('click',function(){go(i);});
     dots.appendChild(b);
+    var t=document.createElement('button');
+    t.innerHTML='<span class="no">'+(i+1)+'</span><span>'+stages[i]+'</span><span class="cur"></span>';
+    t.addEventListener('click',function(){go(i);});
+    tocMenu.appendChild(t);
   });
+  function closeToc(){
+    tocMenu.hidden=true;
+    tocBtn.setAttribute('aria-expanded','false');
+  }
   function go(i){
     cur=Math.max(0,Math.min(slides.length-1,i));
     slides.forEach(function(s,j){s.classList.toggle('active',j===cur);});
     [].slice.call(dots.children).forEach(function(d,j){
       d.setAttribute('aria-current', j===cur ? 'true' : 'false');
     });
+    [].slice.call(tocMenu.children).forEach(function(d,j){
+      d.setAttribute('aria-current', j===cur ? 'true' : 'false');
+      d.querySelector('.cur').textContent = j===cur ? '目前這一頁' : '';
+    });
+    stageLabel.innerHTML='單元9 ＞ <b>'+stages[cur]+'</b> <span class="pg">（第 '+(cur+1)+' 頁／共 '+slides.length+' 頁）</span>';
+    progressFill.style.width=((cur+1)/slides.length*100)+'%';
+    progressBar.setAttribute('aria-valuemax', slides.length);
+    progressBar.setAttribute('aria-valuenow', cur+1);
     pageno.textContent=(cur+1)+' / '+slides.length;
     prev.disabled = cur===0;
     next.disabled = cur===slides.length-1;
+    closeToc();
     window.scrollTo({top:0});
   }
+  tocBtn.addEventListener('click',function(){
+    var open=tocMenu.hidden;
+    tocMenu.hidden=!open;
+    tocBtn.setAttribute('aria-expanded', open?'true':'false');
+  });
+  document.addEventListener('click',function(e){
+    if(!tocMenu.hidden && !tocWrap.contains(e.target)) closeToc();
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape' && !tocMenu.hidden){ closeToc(); tocBtn.focus(); }
+  });
+  document.querySelectorAll('[data-goto]').forEach(function(btn){
+    btn.addEventListener('click',function(){go(parseInt(btn.getAttribute('data-goto'),10));});
+  });
   prev.addEventListener('click',function(){go(cur-1);});
   next.addEventListener('click',function(){go(cur+1);});
   document.addEventListener('keydown',function(e){
@@ -602,6 +716,81 @@ nav.bar .dots button{border:none;min-width:36px;min-height:36px;width:36px;heigh
     vBtn.setAttribute('aria-pressed', on?'true':'false');
     vBtn.textContent = on ? '隱藏鉛直線' : '畫上鉛直線檢驗';
     vHint.hidden=!on;
+  });
+
+
+  var quizFigs=[].slice.call(graphs.querySelectorAll('figure.selectable')),
+      quizSubmit=document.getElementById('quizSubmit'),
+      quizReset=document.getElementById('quizReset'),
+      quizMsg=document.getElementById('quizMsg'),
+      quizResult=document.getElementById('quizResult'),
+      ans1=document.getElementById('ans1'),
+      quizCorrect={'1':true,'3':true,'4':true},
+      quizLocked=false;
+  function toggleFig(fig){
+    if(quizLocked) return;
+    var on=fig.classList.toggle('selected');
+    fig.setAttribute('aria-checked', on?'true':'false');
+    quizMsg.textContent='';
+  }
+  quizFigs.forEach(function(fig){
+    fig.addEventListener('click',function(){toggleFig(fig);});
+    fig.addEventListener('keydown',function(e){
+      if(e.key===' '||e.key==='Enter'){ e.preventDefault(); toggleFig(fig); }
+    });
+  });
+  quizSubmit.addEventListener('click',function(){
+    var picked=quizFigs.filter(function(f){return f.classList.contains('selected');});
+    if(!picked.length){
+      quizMsg.textContent='先點選你認為是函數的圖形（可複選），再按「送出答案」。';
+      return;
+    }
+    quizLocked=true;
+    graphs.classList.add('locked');
+    quizMsg.textContent='';
+    var right=0;
+    quizFigs.forEach(function(fig){
+      var opt=fig.getAttribute('data-opt'),
+          sel=fig.classList.contains('selected'),
+          isFn=!!quizCorrect[opt],
+          fb=fig.querySelector('.graph-feedback');
+      fig.classList.add('graded');
+      if(sel&&isFn){ fig.classList.add('is-correct'); fb.textContent='✓ 答對：是函數'; right++; }
+      else if(sel&&!isFn){ fig.classList.add('is-wrong'); fb.textContent='✗ 選錯了：不是函數'; }
+      else if(!sel&&isFn){ fig.classList.add('is-missed'); fb.textContent='漏選了：這是函數'; }
+      else{ fig.classList.add('is-right-reject'); fb.textContent='✓ 答對：不是函數，沒選是對的'; right++; }
+    });
+    var pickedText=picked.map(function(f){return '('+f.getAttribute('data-opt')+')';}).join('');
+    quizResult.hidden=false;
+    if(right===quizFigs.length){
+      quizResult.classList.add('all-correct');
+      quizResult.innerHTML='<strong>全對！</strong>你選了 '+pickedText+'，正確答案就是 (1)(3)(4)，五個圖的判斷都正確。';
+    }else{
+      quizResult.classList.remove('all-correct');
+      quizResult.innerHTML='<strong>判斷正確 '+right+'／'+quizFigs.length+' 個。</strong>你選了 '+pickedText+
+        '，正確答案是 (1)(3)(4)。看每個圖下方的回饋，再對照下方解答，想想錯在哪裡。';
+    }
+    if(!graphs.classList.contains('show-v')) vBtn.click();
+    ans1.classList.add('show');
+    quizSubmit.disabled=true;
+    quizSubmit.textContent='已送出';
+    quizReset.hidden=false;
+  });
+  quizReset.addEventListener('click',function(){
+    quizLocked=false;
+    graphs.classList.remove('locked');
+    quizFigs.forEach(function(fig){
+      fig.classList.remove('selected','graded','is-correct','is-wrong','is-missed','is-right-reject');
+      fig.setAttribute('aria-checked','false');
+      fig.querySelector('.graph-feedback').textContent='';
+    });
+    quizResult.hidden=true;
+    quizResult.classList.remove('all-correct');
+    ans1.classList.remove('show');
+    quizSubmit.disabled=false;
+    quizSubmit.textContent='送出答案';
+    quizReset.hidden=true;
+    quizMsg.textContent='';
   });
 
   document.querySelectorAll('[data-answer]').forEach(function(btn){
