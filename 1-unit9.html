@@ -265,7 +265,7 @@ mjx-container>svg{max-width:100%;height:auto}
 </head>
 <body>
 <header class="topbar">
-  <div class="progress" id="progressBar" role="progressbar" aria-label="學習進度" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1">
+  <div class="progress" id="progressBar" role="progressbar" aria-label="學習進度" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1">
     <div class="progress-fill" id="progressFill"></div>
   </div>
   <div class="topbar-inner">
@@ -765,6 +765,81 @@ mjx-container>svg{max-width:100%;height:auto}
     <div class="diag-result" id="out6" aria-live="polite"></div>
   </div>
 </section>
+
+<section class="slide" aria-label="平移規則練習：認出 f(x-h)+k">
+  <span class="tag">重點 3 · 平移練習</span>
+  <h2>平移規則練習：認出 \(f(x-h)+k\)</h2>
+  <p class="lede">上一頁的 \(f\) 只有 \(x^2\) 一項；這一頁 \(f\) 有好幾項，要學會把展開式「認回去」。</p>
+
+  <div class="defbox">
+    訣竅：把 <span class="hl">\((x-h)\) 看成一個整體</span>，當作新的 \(x\)。檢查 \(f\) 裡的每一個 \(x\) 是不是都換成了 \((x-h)\)，剩下多出來的常數就是 \(k\)。
+  </div>
+
+  <div class="example">
+    <h3>示範</h3>
+    <p class="q">設 \(f(x)=2x^2+3x\)，把 \(y=2(x-3)^2+3(x-3)+5\) 寫成 \(y=f(x-h)+k\) 的形式，並說出平移方向。</p>
+    <div class="steps">
+      <p>括號裡全部是 \((x-3)\)：\(2(x-3)^2+3(x-3)\) 正是把 \(f(x)=2x^2+3x\) 的 \(x\) 全部換成 \((x-3)\)，也就是 \(f(x-3)\)。</p>
+      <p>所以 \(y=f(x-3)+5\)，表示圖形由 \(y=f(x)\) <strong>向右平移 \(3\) 單位、向上平移 \(5\) 單位</strong>得到。</p>
+    </div>
+  </div>
+
+  <div class="rule-sec">
+    <h3>A. 認出來：寫成 \(f(x-h)+k\)，並說出平移方向</h3>
+    <div class="practice">
+      <div class="pcard"><p class="pq">1. \(f(x)=x^2+2x\)<br>\(y=(x-1)^2+2(x-1)+4\)</p>
+        <button class="btn" data-answer="t1" aria-expanded="false">看解答</button>
+        <div class="answer" id="t1">\(y=f(x-1)+4\)<br>向右移 \(1\)、向上移 \(4\)</div></div>
+      <div class="pcard"><p class="pq">2. \(f(x)=3x^2-x\)<br>\(y=3(x+2)^2-(x+2)-1\)</p>
+        <button class="btn" data-answer="t2" aria-expanded="false">看解答</button>
+        <div class="answer" id="t2">\(y=f(x+2)-1\)<br>向左移 \(2\)、向下移 \(1\)（\(h=-2\)，符號相反）</div></div>
+      <div class="pcard"><p class="pq">3. \(f(x)=-x^2+4x+1\)<br>\(y=-(x-5)^2+4(x-5)+1-3\)</p>
+        <button class="btn" data-answer="t3" aria-expanded="false">看解答</button>
+        <div class="answer" id="t3">\(y=f(x-5)-3\)<br>向右移 \(5\)、向下移 \(3\)。注意：\(+1\) 本來就是 \(f\) 的一部分，多出來的 \(-3\) 才是 \(k\)。</div></div>
+      <div class="pcard"><p class="pq">4. \(f(x)=2x^2+3x\)<br>\(y=2(x+1)^2+3(x+1)\)</p>
+        <button class="btn" data-answer="t4" aria-expanded="false">看解答</button>
+        <div class="answer" id="t4">\(y=f(x+1)\)<br>只向左移 \(1\)，沒有上下平移（\(k=0\)）</div></div>
+    </div>
+  </div>
+
+  <div class="rule-sec">
+    <h3>B. 反過來：由平移寫出展開式</h3>
+    <p class="lede">把 \(f\) 裡的每一個 \(x\) 都換掉，最後再加 \(k\)。</p>
+    <div class="practice">
+      <div class="pcard"><p class="pq">5. \(f(x)=x^2-3x\)，圖形向右移 \(2\)、向上移 \(1\)，寫出新函數。</p>
+        <button class="btn" data-answer="t5" aria-expanded="false">看解答</button>
+        <div class="answer" id="t5">\(y=f(x-2)+1=(x-2)^2-3(x-2)+1\)</div></div>
+      <div class="pcard"><p class="pq">6. \(f(x)=-2x^2+x\)，圖形向左移 \(4\)、向下移 \(3\)，寫出新函數。</p>
+        <button class="btn" data-answer="t6" aria-expanded="false">看解答</button>
+        <div class="answer" id="t6">\(y=f(x+4)-3=-2(x+4)^2+(x+4)-3\)</div></div>
+    </div>
+  </div>
+
+  <div class="rule-sec">
+    <h3>C. 判斷題：最容易錯的地方</h3>
+    <div class="practice">
+      <div class="pcard"><p class="pq">7. \(f(x)=2x^2+3x\)，\(y=2(x-3)^2+3x+5\) 是不是 \(y=f(x-3)+5\)？</p>
+        <button class="btn" data-answer="t7" aria-expanded="false">看解答</button>
+        <div class="answer" id="t7"><strong>不是。</strong>\(f(x-3)+5=2(x-3)^2+3(x-3)+5\)，第二項要是 \(3(x-3)\)，不是 \(3x\)——每一個 \(x\) 都要換，漏換一項就不對。</div></div>
+      <div class="pcard"><p class="pq">8. \(f(x)=x^2+5x\)，\(y=(x+2)^2+5(x+2)+7\) 是往哪個方向平移？</p>
+        <button class="btn" data-answer="t8" aria-expanded="false">看解答</button>
+        <div class="answer" id="t8">\(y=f(x+2)+7\)<br>向左移 \(2\)、向上移 \(7\)。括號裡是 \(+2\)，方向是向左，符號相反。</div></div>
+    </div>
+  </div>
+
+  <div class="diag">
+    <h3>我卡住了</h3>
+    <p>勾選你不懂的小觀念，按按鈕看要回頭補什麼。</p>
+    <div class="checks" id="checks7">
+      <label><input type="checkbox" value="把括號看成整體：先遮住 (x−h)，把它當作一個新的 x，看式子是不是和 f(x) 長得一樣。回上方示範題再看一次。">怎麼把 \((x-h)\) 看成整體</label>
+      <label><input type="checkbox" value="分清常數是誰的：f 本來就有的常數屬於 f，多出來的才是 k。第 3 題的 ＋1 是 f 的，−3 才是 k。">常數是 \(f\) 的還是 \(k\)</label>
+      <label><input type="checkbox" value="左右移符號相反：括號裡 (x＋2) 是向左移 2，(x−3) 是向右移 3。對照第 2、8 題。">括號裡的符號怎麼讀方向</label>
+      <label><input type="checkbox" value="反過來寫展開式：先寫 f(x−h)＋k，再把 f 裡每一個 x 都換成 (x−h)，最後加 k，一項都不能漏換（第 5、6 題）。">由平移寫展開式怎麼下手</label>
+    </div>
+    <button class="btn" data-diag="checks7" data-out="out7">顯示要回頭補的觀念</button>
+    <div class="diag-result" id="out7" aria-live="polite"></div>
+  </div>
+</section>
 </main>
 
 <nav class="bar" aria-label="投影片翻頁">
@@ -785,7 +860,7 @@ mjx-container>svg{max-width:100%;height:auto}
       tocBtn=document.getElementById('tocBtn'),
       tocMenu=document.getElementById('tocMenu'),
       tocWrap=document.getElementById('tocWrap');
-  var stages=['封面','函數的定義','一次函數','二次函數的定義與性質','配方法練習','二次函數的平移','函數的平移規則'];
+  var stages=['封面','函數的定義','一次函數','二次函數的定義與性質','配方法練習','二次函數的平移','函數的平移規則','平移規則練習'];
   var cur=0;
   var playShift=null, stopShift=null;
   slides.forEach(function(_,i){
