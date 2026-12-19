@@ -201,8 +201,10 @@ nav.bar .dots button{border:none;min-width:36px;min-height:36px;width:36px;heigh
 .slider-row{display:flex;align-items:center;gap:14px;margin:12px 4px 4px;font-weight:900;color:var(--muted)}
 .slider-row input[type=range]{flex:1;accent-color:var(--teal);height:36px;cursor:pointer}
 .a-val{background:var(--teal-soft);color:var(--teal);border-radius:999px;padding:2px 16px;font-size:19px;min-width:104px}
-.steps{background:var(--amber-soft);border-radius:14px;padding:16px 22px;margin:16px 0}
-.steps p{margin:8px 0;overflow-x:auto}
+.steps{background:var(--amber-soft);border-radius:14px;padding:16px 22px;margin:16px 0;overflow:visible}
+.steps p{margin:10px 0;overflow:visible;line-height:2}
+mjx-container{max-width:100%;overflow:visible}
+mjx-container>svg{max-width:100%;height:auto}
 .practice{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
 .pcard{border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .pcard .pq{font-size:19px;font-weight:700;margin-bottom:10px}
@@ -212,6 +214,8 @@ nav.bar .dots button{border:none;min-width:36px;min-height:36px;width:36px;heigh
 .shiftfig>svg{width:100%;max-width:440px;height:auto;display:block;margin:0 auto}
 .curve-old{fill:none;stroke:var(--axis);stroke-width:2.6;stroke-dasharray:7 6;stroke-linecap:round}
 .arrow{stroke:var(--amber);stroke-width:2.6;fill:none;marker-end:url(#arrowhead)}
+.shift-moving{will-change:transform}
+.shift-controls{display:flex;justify-content:center;margin-top:10px}
 
 @media (max-width:760px){
   body{font-size:17px}
@@ -234,6 +238,8 @@ nav.bar .dots button{border:none;min-width:36px;min-height:36px;width:36px;heigh
   .slide{display:block!important;min-height:auto;box-shadow:none;page-break-after:always;margin-bottom:16px}
   .answer,.diag-result{display:block!important}
   .vline,.hit{opacity:1}
+  .shift-moving{transform:none!important}
+  .shift-controls{display:none}
 }
 </style>
 </head>
@@ -569,21 +575,26 @@ nav.bar .dots button{border:none;min-width:36px;min-height:36px;width:36px;heigh
   </div>
   <div style="margin-top:16px">
     <figure class="shiftfig">
-      <svg viewBox="0 0 320 250" role="img" aria-label="拋物線向右向下平移示意圖">
+      <svg viewBox="0 0 320 250" role="img" aria-label="拋物線平移動畫：形狀不變，頂點從原位置向右向下移到新位置">
         <defs><marker id="arrowhead" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
           <path d="M0,0 L9,4.5 L0,9 z" fill="var(--amber)"/></marker></defs>
         <line class="axis" x1="12" y1="120" x2="308" y2="120"/>
         <line class="axis" x1="150" y1="238" x2="150" y2="12"/>
         <text class="axlab" x="300" y="112">x</text><text class="axlab" x="158" y="22">y</text>
         <path class="curve-old" d="M30,30 Q90,190 150,30"/>
-        <path class="curve" d="M120,90 Q180,250 240,90"/>
+        <g class="shift-moving" id="shiftMoving">
+          <path class="curve" d="M120,90 Q180,250 240,90"/>
+          <circle cx="180" cy="170" r="5" fill="var(--amber)"/>
+        </g>
         <circle cx="90" cy="110" r="5" fill="var(--axis)"/>
-        <circle class="dot" cx="180" cy="170" r="5" fill="var(--amber)"/>
-        <path class="arrow" d="M98,116 L168,162"/>
+        <path class="arrow" id="shiftArrow" d="M98,116 L168,162"/>
         <text x="52" y="100" fill="var(--muted)" font-size="14">原頂點 (h, k)</text>
-        <text x="192" y="196" fill="var(--amber)" font-size="14" font-weight="700">新頂點</text>
+        <text id="shiftNewLabel" x="192" y="196" fill="var(--amber)" font-size="14" font-weight="700">新頂點</text>
       </svg>
       <figcaption style="color:var(--muted);font-size:15px">形狀（\(a\)）不變，只有頂點搬家</figcaption>
+      <div class="shift-controls">
+        <button class="btn" id="shiftPlay" type="button">播放平移</button>
+      </div>
     </figure>
   </div>
 
@@ -643,6 +654,7 @@ nav.bar .dots button{border:none;min-width:36px;min-height:36px;width:36px;heigh
       tocWrap=document.getElementById('tocWrap');
   var stages=['封面','函數的定義','一次函數','二次函數的定義與性質','配方法練習','二次函數的平移'];
   var cur=0;
+  var playShift=null, stopShift=null;
   slides.forEach(function(_,i){
     var b=document.createElement('button');
     b.setAttribute('aria-label','第 '+(i+1)+' 頁');
@@ -677,6 +689,8 @@ nav.bar .dots button{border:none;min-width:36px;min-height:36px;width:36px;heigh
     next.disabled = cur===slides.length-1;
     closeToc();
     window.scrollTo({top:0});
+    if(cur===slides.length-1){ if(playShift) playShift(); }
+    else if(stopShift){ stopShift(); }
   }
   tocBtn.addEventListener('click',function(){
     var open=tocMenu.hidden;
@@ -857,6 +871,41 @@ nav.bar .dots button{border:none;min-width:36px;min-height:36px;width:36px;heigh
   }
   slider.addEventListener('input',drawA);
   drawA();
+
+  var shiftMoving=document.getElementById('shiftMoving'),
+      shiftArrow=document.getElementById('shiftArrow'),
+      shiftNewLabel=document.getElementById('shiftNewLabel'),
+      shiftPlayBtn=document.getElementById('shiftPlay'),
+      shiftRaf=null;
+  function setShift(t){
+    // t=0 在原頂點，t=1 在新頂點；圖形本身不變形，只整體平移
+    var dx=-90*(1-t), dy=-60*(1-t);
+    shiftMoving.style.transform='translate('+dx+'px,'+dy+'px)';
+    shiftArrow.style.opacity=String(0.15+0.85*t);
+    shiftNewLabel.style.opacity=String(t<0.65?0:(t-0.65)/0.35);
+  }
+  stopShift=function(){
+    if(shiftRaf!==null){ cancelAnimationFrame(shiftRaf); shiftRaf=null; }
+  };
+  playShift=function(){
+    stopShift();
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      setShift(1);
+      return;
+    }
+    var duration=1800, start=null;
+    setShift(0);
+    function frame(now){
+      if(start===null) start=now;
+      var p=Math.min(1,(now-start)/duration);
+      var eased=p<0.5 ? 4*p*p*p : 1-Math.pow(-2*p+2,3)/2;
+      setShift(eased);
+      if(p<1){ shiftRaf=requestAnimationFrame(frame); }
+      else{ shiftRaf=null; setShift(1); }
+    }
+    shiftRaf=requestAnimationFrame(frame);
+  };
+  shiftPlayBtn.addEventListener('click',playShift);
 })();
 </script>
 </body>
