@@ -55,81 +55,91 @@ strong{color:var(--navy)}
 .cover .sub{font-size:clamp(16px,2.4vw,20px);color:var(--muted);max-width:40em}
 .cover .hint{margin-top:24px;color:var(--muted);font-size:16px}
 
-/* 單元心智圖：中心節點往外分枝，走過的枝會亮起 */
-.mm-top{display:flex;justify-content:flex-end;margin-top:16px}
+/* 單元學習地圖：黑板式順序路線，1 → 2 → 3，每站下方展開分支重點 */
+.mm-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:16px}
+.route-order{font-weight:900;color:var(--navy);font-size:16.5px}
+.route-order .ro1{color:#0e9aa7}.route-order .ro2{color:#e8930c}.route-order .ro3{color:#6c5ce7}
 .mm-progress{background:var(--amber-soft);color:var(--amber);font-weight:900;
   font-size:15.5px;border-radius:999px;padding:6px 16px}
-.mindmap{position:relative;width:100%;margin-top:10px;border:2px solid var(--line);border-radius:26px;
-  overflow:hidden;background-color:var(--paper);
-  background-image:radial-gradient(var(--line) 1.6px,transparent 1.7px);
-  background-size:26px 26px}
-.mm-desktop{aspect-ratio:1040/700}
-.mm-mobile{display:none;aspect-ratio:420/880;max-width:520px;margin-left:auto;margin-right:auto}
-.mm-svg{position:absolute;inset:0;width:100%;height:100%}
-.branch{opacity:.38;transition:opacity .5s ease}
-.branch.bz1{fill:#0e9aa7}.branch.bz2{fill:#e8930c}.branch.bz3{fill:#6c5ce7}
-.branch.lit{opacity:1;filter:drop-shadow(0 2px 5px rgba(20,40,60,.28))}
-@media (prefers-reduced-motion:reduce){.branch{transition:none}}
-.mm-root{position:absolute;transform:translate(-50%,-50%) rotate(-2deg);z-index:3;
-  width:min(190px,26%);text-align:center;color:#fff;padding:20px 12px 22px;
-  background:linear-gradient(150deg,#155e75,#0e7c86 55%,#0e9aa7);
-  border:3.5px solid #fff;border-radius:46% 54% 52% 48%/58% 46% 54% 42%;
-  box-shadow:0 12px 26px rgba(14,90,100,.35)}
-.mm-root-small{display:block;font-size:14px;font-weight:900;letter-spacing:.3em;opacity:.85}
-.mm-root b{display:block;font-family:"Noto Serif TC",serif;font-size:42px;line-height:1.15;font-weight:900}
-.mm-root-sub{display:block;font-size:14.5px;font-weight:700;opacity:.92}
-.mm-note{position:absolute;z-index:2;font-size:14px;font-weight:700;color:var(--muted);
-  background:var(--paper);border-radius:999px;padding:1px 10px;white-space:nowrap;pointer-events:none}
-.mm-node{position:absolute;transform:translate(-50%,-50%);z-index:4;font:inherit;
-  text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;
-  transition:box-shadow .2s ease}
-.mm-node.z1{--zc:#0e9aa7}.mm-node.z2{--zc:#e8930c}.mm-node.z3{--zc:#6c5ce7}
-.mm-node.main{width:min(218px,30%);color:#fff;padding:13px 16px 12px;
-  background:linear-gradient(160deg,color-mix(in srgb,var(--zc) 78%,#fff),var(--zc));
-  border:3px solid #fff;border-radius:44% 56% 50% 50%/62% 58% 42% 38%;
-  box-shadow:0 9px 20px rgba(20,40,60,.26)}
-.mm-node.main b{display:block;font-size:25px;font-weight:900;line-height:1.3}
-.mm-node.main .mm-desc{display:block;font-size:14.5px;font-weight:700;opacity:.94;line-height:1.45}
-.d-n1{transform:translate(-50%,-50%) rotate(-2deg)}
-.d-n2{transform:translate(-50%,-50%) rotate(1.6deg)}
-.d-n3{transform:translate(-50%,-50%) rotate(-1.4deg)}
-.mm-node.sub{width:min(182px,24%);background:var(--paper);color:var(--ink);
-  border:3px solid var(--zc);border-radius:999px;padding:9px 14px 8px;
-  box-shadow:0 6px 14px rgba(20,40,60,.14)}
-.mm-node.sub b{display:block;font-size:19.5px;font-weight:900;line-height:1.35;color:var(--navy)}
-.mm-node.sub .mm-desc{display:block;font-size:13.5px;color:var(--muted);line-height:1.45}
-.mm-badge{position:absolute;top:-13px;left:-9px;width:32px;height:32px;border-radius:50%;
-  background:var(--zc);color:#fff;border:3px solid #fff;display:grid;place-items:center;
-  font-size:15px;font-weight:900;box-shadow:0 3px 8px rgba(20,40,60,.3);z-index:2}
-.mm-node.sub .mm-badge{width:auto;min-width:38px;height:26px;border-radius:999px;
-  font-size:13.5px;top:-14px;left:14px;padding:0 9px}
-.mm-check{position:absolute;top:-13px;right:-9px;width:30px;height:30px;border-radius:50%;
-  background:var(--green);color:#fff;border:3px solid #fff;display:none;place-items:center;
-  font-size:16px;font-weight:900;z-index:2;line-height:1;box-shadow:0 3px 8px rgba(20,40,60,.3)}
+.board{margin-top:10px;border:10px solid #8a6844;border-radius:18px;padding:24px 24px 28px;
+  color:#f5f2e7;box-shadow:0 14px 34px rgba(10,30,20,.28),inset 0 0 60px rgba(0,0,0,.35);
+  background:
+    radial-gradient(420px 180px at 18% 12%,rgba(255,255,255,.07),transparent 70%),
+    radial-gradient(520px 220px at 82% 88%,rgba(255,255,255,.06),transparent 70%),
+    linear-gradient(155deg,#22473a,#1b382e 58%,#173026);
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.board-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 18px;
+  font-weight:900;font-size:16px;color:#ffd93d;margin-bottom:18px}
+.board-head .bh-sub{color:rgba(245,242,231,.78);font-weight:700}
+.board-route{display:grid;grid-template-columns:1fr 96px 1fr 96px 1.12fr;align-items:stretch}
+.stage-box{--zc:#fff;position:relative;display:flex;flex-direction:column;border:3px solid rgba(245,242,231,.88);
+  border-radius:255px 15px 225px 15px/15px 225px 15px 255px;
+  background:rgba(255,255,255,.045);padding:20px 16px 18px}
+.stage-box.z1{--zc:#7fe3e0;transform:rotate(-.35deg)}
+.stage-box.z2{--zc:#ffc46b;transform:rotate(.3deg)}
+.stage-box.z3{--zc:#c9b8ff;transform:rotate(-.25deg)}
+.mm-node{font:inherit;color:#f5f2e7;-webkit-tap-highlight-color:transparent;position:relative}
+button.mm-node{cursor:pointer;color:#f5f2e7}
+.mm-node.main{display:block;width:100%;text-align:center;background:none;border:none;
+  border-radius:14px;padding:4px 6px 8px;transition:background .18s ease}
+button.mm-node.main:hover{background:rgba(255,255,255,.09)}
+button.mm-node:focus-visible{outline:3px solid #ffd93d;outline-offset:2px}
+.step-badge{display:inline-block;background:var(--zc);color:#173026;font-weight:900;
+  font-size:14.5px;letter-spacing:.08em;border-radius:999px;padding:2px 14px}
+.mm-node.main b{display:block;font-family:"Noto Serif TC",serif;font-size:clamp(24px,2.6vw,30px);
+  font-weight:900;line-height:1.35;color:var(--zc);margin-top:8px;
+  text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;
+  text-decoration-color:rgba(255,217,61,.75)}
+.mm-node.main .mm-desc{display:block;font-size:15px;font-weight:700;color:rgba(245,242,231,.88);margin-top:6px}
+.next-flag{display:none;position:absolute;top:-14px;right:-4px;background:#ffd93d;color:#5c3d00;
+  font-size:13.5px;font-weight:900;border-radius:999px;padding:2px 12px;transform:rotate(3deg);
+  box-shadow:0 4px 10px rgba(0,0,0,.35);z-index:2}
+.mm-node.main.next .next-flag{display:block}
+.mm-node.main.next{box-shadow:0 0 0 3px #ffd93d,0 0 0 8px rgba(255,217,61,.30)}
+.branch-list{flex:1;margin-top:14px;border-top:2.5px dashed rgba(245,242,231,.45);padding-top:14px;
+  display:flex;flex-direction:column;justify-content:space-evenly}
+.branch-cap{font-size:13.5px;font-weight:900;letter-spacing:.1em;color:rgba(245,242,231,.65);
+  text-align:center;margin-bottom:10px}
+.mm-node.sub{display:flex;align-items:center;gap:11px;width:100%;text-align:left;
+  background:rgba(255,255,255,.06);border:2.5px solid var(--zc);
+  border-radius:225px 14px 255px 14px/14px 255px 14px 225px;padding:9px 13px;
+  transition:background .18s ease,box-shadow .18s ease}
+button.mm-node.sub:hover{background:rgba(255,255,255,.13)}
+.sub-no{flex:none;background:var(--zc);color:#173026;font-weight:900;font-size:13.5px;
+  border-radius:999px;padding:1px 10px}
+.sub-text{flex:1;min-width:0}
+.mm-node.sub b{display:block;font-size:18.5px;font-weight:900;line-height:1.4;color:#f5f2e7}
+.mm-node.sub .mm-desc{display:block;font-size:13.5px;color:rgba(245,242,231,.78);line-height:1.45}
+.mm-check{flex:none;width:28px;height:28px;border-radius:50%;background:#37b24d;color:#fff;
+  border:2.5px solid #f5f2e7;display:none;place-items:center;font-size:15px;font-weight:900;line-height:1}
+.mm-node.main .mm-check{position:absolute;top:-12px;left:-2px}
 .mm-node.lit .mm-check{display:grid}
-.mm-node.lit{box-shadow:0 0 0 3.5px #ffb703,0 10px 22px rgba(20,40,60,.28)}
-.mm-node.next{box-shadow:0 0 0 3.5px #ffb703,0 0 0 9px rgba(255,183,3,.35),0 10px 22px rgba(20,40,60,.28)}
-button.mm-node:hover,button.mm-node:focus-visible{box-shadow:0 0 0 3.5px var(--amber),0 12px 24px rgba(20,40,60,.3)}
-button.mm-node:focus-visible{outline:none}
-.mm-node.soon{cursor:default;border-style:dashed;opacity:.82}
-.mm-soon{display:inline-block;font-size:12.5px;font-weight:900;color:#7a4a00;background:#ffd93d;
-  border-radius:999px;padding:0 10px;margin:2px 0}
-@media (max-width:760px){
-  .mm-desktop{display:none}
-  .mm-mobile{display:block}
-  .mm-root{width:min(190px,52%);padding:12px 10px 14px}
-  .mm-root b{font-size:32px}
-  .mm-node.main{width:min(160px,43%);padding:10px 12px 9px}
-  .mm-node.main b{font-size:19.5px}
-  .mm-node.main .mm-desc{font-size:13px}
-  .mm-node.sub{width:min(170px,45%);padding:8px 10px 7px}
-  .mm-node.sub b{font-size:16.5px}
-  .mm-node.sub .mm-desc{font-size:12.5px}
-  .m-n1{transform:translate(-50%,-50%) rotate(-1.6deg)}
-  .m-n2{transform:translate(-50%,-50%) rotate(1.4deg)}
-  .m-n3{transform:translate(-50%,-50%) rotate(-1.2deg)}
+.mm-node.sub.lit{box-shadow:0 0 0 2.5px #ffd93d}
+.mm-node.sub.next{box-shadow:0 0 0 2.5px #ffd93d,0 0 0 6px rgba(255,217,61,.28)}
+.mm-node.soon{cursor:default;border-style:dashed;opacity:.78}
+.mm-soon{display:inline-block;font-size:12.5px;font-weight:900;color:#5c3d00;background:#ffd93d;
+  border-radius:999px;padding:0 10px;margin-left:6px;vertical-align:2px}
+.sub-arrow{text-align:center;color:rgba(245,242,231,.4);font-size:17px;font-weight:900;
+  line-height:1.5;transition:color .4s ease}
+.sub-arrow.lit{color:#ffd93d}
+.stage-arrow{margin-top:58px;text-align:center;padding:0 2px}
+.arrow-why{display:block;font-size:14.5px;font-weight:900;color:#ffd93d;line-height:1.55;
+  transform:rotate(-2deg)}
+.arrow-line{display:block;font-size:46px;line-height:1.15;color:rgba(245,242,231,.45);
+  transition:color .4s ease}
+.stage-arrow.lit .arrow-line{color:#ffd93d}
+@media (prefers-reduced-motion:reduce){
+  .mm-node.main,.mm-node.sub,.sub-arrow,.arrow-line{transition:none}
 }
-@media print{.mm-mobile{display:none!important}.mm-desktop{display:block!important}}
+@media (max-width:860px){
+  .board{border-width:7px;padding:18px 14px 22px}
+  .board-route{grid-template-columns:1fr}
+  .stage-arrow{margin:8px auto 4px}
+  .arrow-why br{display:none}
+  .arrow-line{transform:rotate(90deg);font-size:38px}
+  .mm-node.main b{font-size:26px}
+}
+@media print{.board{box-shadow:none}}
 
 .defbox{background:var(--teal-soft);border-radius:14px;padding:18px 22px;margin:18px 0;font-size:clamp(17px,2.3vw,20px)}
 .cols{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:start}
@@ -309,8 +319,8 @@ mjx-container>svg{max-width:100%;height:auto}
   figure.graph:last-child{grid-column:1/-1}
   figure.graph:last-child>svg{max-width:200px}
   nav.bar{gap:4px;padding-left:8px;padding-right:8px}
-  nav.bar button{min-width:0;padding:8px 12px;font-size:15px}
-  nav.bar .dots button{width:30px;min-width:30px;padding:0}
+  nav.bar button{min-width:0;padding:8px 10px;font-size:14.5px}
+  nav.bar .dots button{width:23px;min-width:23px;padding:0}
   .pageno{display:none}
   .topbar-inner{padding:8px 10px}
   .stage{font-size:15px}
@@ -342,16 +352,115 @@ mjx-container>svg{max-width:100%;height:auto}
 
 <main class="deck">
 
-<section class="slide cover" aria-label="單元心智圖">
+<section class="slide cover" aria-label="單元學習地圖">
   <p class="edition">龍 騰 版</p>
   <h1><span class="unit">單元 9</span> 一次與二次函數</h1>
-  <p class="sub">這是本單元的心智圖：從中心的「函數」往外分枝，先看懂函數是什麼，再分出一次函數與二次函數兩大枝。點任一節點可以直接跳過去，也可以按「下一頁」順著枝走。</p>
+  <p class="sub">這是本單元的學習地圖：照著 <strong>1 → 2 → 3</strong> 的順序走，先看懂函數是什麼，再學一次函數，最後進入二次函數。每個大框下面是這一站的分支重點，點任一框可以直接跳過去。</p>
 
-  <div class="mm-top"><span class="mm-progress" id="mapProgress" aria-live="polite">已走過 0／4 個主題</span></div>
-  <div class="mindmap mm-desktop"><svg class="mm-svg" viewBox="0 0 1040 700" preserveAspectRatio="none" aria-hidden="true"><circle cx="90" cy="90" r="5" fill="#0e9aa7" opacity=".4"/><circle cx="430" cy="80" r="4" fill="#e8930c" opacity=".4"/><circle cx="640" cy="120" r="5" fill="#6c5ce7" opacity=".4"/><circle cx="90" cy="300" r="4" fill="#e8930c" opacity=".4"/><circle cx="430" cy="620" r="5" fill="#0e9aa7" opacity=".4"/><circle cx="660" cy="600" r="4" fill="#e8930c" opacity=".4"/><circle cx="980" cy="350" r="4" fill="#6c5ce7" opacity=".4"/><circle cx="560" cy="180" r="3.5" fill="#0e9aa7" opacity=".4"/><circle cx="560" cy="520" r="3.5" fill="#6c5ce7" opacity=".4"/><path class="branch bz1" data-lit-slide="1" d="M484.8,302.2 L479.4,294.1 L474.0,286.1 L468.7,278.2 L463.4,270.5 L458.1,262.9 L452.8,255.4 L447.6,248.0 L442.4,240.8 L437.2,233.8 L432.1,226.9 L427.0,220.1 L421.9,213.5 L416.9,207.1 L411.8,200.9 L406.8,194.9 L401.8,189.0 L396.9,183.3 L391.9,177.9 L387.0,172.6 L382.1,167.6 L377.3,162.8 L372.4,158.2 L367.6,153.8 L362.8,149.7 L358.0,145.8 L353.2,142.2 L346.8,149.8 L350.8,153.8 L354.8,158.1 L358.9,162.5 L363.0,167.2 L367.1,172.1 L371.2,177.3 L375.3,182.6 L379.5,188.2 L383.7,193.9 L387.9,199.9 L392.1,206.0 L396.4,212.3 L400.6,218.9 L405.0,225.6 L409.3,232.4 L413.7,239.4 L418.1,246.6 L422.5,254.0 L427.0,261.5 L431.5,269.1 L436.0,276.9 L440.6,284.9 L445.2,292.9 L449.8,301.1 L454.5,309.4 L459.2,317.8 Z"/><path class="branch bz2" data-lit-slide="2" d="M459.4,381.9 L454.8,389.5 L450.2,396.9 L445.5,404.0 L440.9,410.8 L436.2,417.4 L431.5,423.6 L426.9,429.6 L422.1,435.4 L417.4,440.9 L412.7,446.2 L407.9,451.2 L403.2,456.0 L398.4,460.5 L393.6,464.9 L388.8,469.0 L383.9,472.9 L379.1,476.6 L374.2,480.1 L369.3,483.4 L364.4,486.5 L359.5,489.4 L354.6,492.1 L349.6,494.6 L344.6,497.0 L339.6,499.2 L334.5,501.2 L337.5,510.8 L343.0,509.4 L348.6,507.8 L354.2,506.0 L359.9,504.0 L365.5,501.8 L371.2,499.4 L376.9,496.8 L382.6,493.9 L388.3,490.8 L394.0,487.5 L399.7,483.9 L405.4,480.0 L411.1,476.0 L416.8,471.6 L422.5,467.0 L428.2,462.2 L433.9,457.0 L439.6,451.6 L445.3,446.0 L450.9,440.0 L456.6,433.8 L462.2,427.2 L467.8,420.4 L473.4,413.3 L479.0,405.9 L484.6,398.1 Z"/><path class="branch bz2" data-lit-slide="2" d="M209.6,489.7 L201.0,487.5 L193.1,485.0 L186.0,482.4 L179.7,479.7 L174.1,476.8 L169.2,473.8 L165.1,470.7 L161.7,467.6 L159.0,464.5 L157.0,461.4 L155.6,458.4 L154.8,455.5 L154.5,452.5 L154.8,449.4 L155.6,446.3 L157.1,443.0 L159.3,439.7 L162.2,436.4 L165.7,433.0 L170.1,429.7 L175.1,426.5 L180.8,423.4 L187.2,420.5 L194.4,417.8 L202.2,415.2 L210.7,412.9 L209.3,407.1 L200.5,409.2 L192.3,411.6 L184.7,414.2 L177.8,417.0 L171.5,420.1 L165.8,423.4 L160.8,426.9 L156.5,430.5 L152.7,434.4 L149.7,438.5 L147.4,442.9 L145.8,447.4 L145.0,452.0 L145.1,456.8 L146.0,461.5 L147.8,466.1 L150.4,470.6 L153.7,475.0 L157.8,479.1 L162.6,483.0 L168.1,486.8 L174.3,490.3 L181.3,493.7 L188.9,496.8 L197.3,499.7 L206.4,502.3 Z"/><path class="branch bz2" data-lit-slide="2" d="M206.4,547.7 L197.3,550.3 L188.9,553.2 L181.3,556.3 L174.3,559.7 L168.1,563.2 L162.6,567.0 L157.8,570.9 L153.7,575.0 L150.4,579.4 L147.8,583.9 L146.0,588.5 L145.1,593.2 L145.0,598.0 L145.8,602.6 L147.4,607.1 L149.7,611.5 L152.7,615.6 L156.5,619.5 L160.8,623.1 L165.8,626.6 L171.5,629.9 L177.8,633.0 L184.7,635.8 L192.3,638.4 L200.5,640.8 L209.3,642.9 L210.7,637.1 L202.2,634.8 L194.4,632.2 L187.2,629.5 L180.8,626.6 L175.1,623.5 L170.1,620.3 L165.7,617.0 L162.2,613.6 L159.3,610.3 L157.1,607.0 L155.6,603.7 L154.8,600.6 L154.5,597.5 L154.8,594.5 L155.6,591.6 L157.0,588.6 L159.0,585.5 L161.7,582.4 L165.1,579.3 L169.2,576.2 L174.1,573.2 L179.7,570.3 L186.0,567.6 L193.1,565.0 L201.0,562.5 L209.6,560.3 Z"/><path class="branch bz3" data-lit-slide="3" d="M547.3,365.1 L550.8,363.6 L554.1,362.4 L557.4,361.4 L560.7,360.6 L563.9,360.1 L567.1,359.7 L570.3,359.5 L573.6,359.4 L576.9,359.5 L580.3,359.7 L583.7,359.9 L587.2,360.3 L590.8,360.7 L594.4,361.2 L598.1,361.6 L601.8,362.0 L605.7,362.3 L609.5,362.4 L613.5,362.5 L617.5,362.3 L621.6,361.9 L625.7,361.3 L629.8,360.4 L633.9,359.1 L638.1,357.5 L642.3,355.5 L637.7,344.5 L634.1,345.4 L630.7,346.0 L627.4,346.2 L624.2,346.3 L621.1,346.1 L618.0,345.7 L614.9,345.2 L611.9,344.4 L608.8,343.6 L605.6,342.6 L602.4,341.6 L599.1,340.5 L595.7,339.3 L592.2,338.1 L588.6,336.9 L584.8,335.8 L580.8,334.7 L576.7,333.7 L572.3,332.9 L567.8,332.3 L563.1,331.9 L558.2,331.8 L553.1,332.0 L547.8,332.6 L542.3,333.5 L536.7,334.9 Z"/><path class="branch bz3" data-lit-slide="3" d="M801.7,335.4 L807.8,330.3 L812.8,324.3 L816.9,317.6 L820.2,310.4 L822.6,302.6 L824.4,294.4 L825.7,285.8 L826.4,276.8 L826.7,267.4 L826.7,257.8 L826.4,247.9 L825.9,237.8 L825.2,227.5 L824.5,217.1 L823.7,206.6 L823.0,196.1 L822.3,185.6 L821.9,175.2 L821.6,165.0 L821.6,154.9 L822.0,145.0 L822.7,135.5 L823.9,126.3 L825.6,117.5 L827.9,109.1 L830.7,101.2 L825.3,98.8 L821.9,107.1 L819.2,115.9 L817.2,125.1 L815.7,134.7 L814.6,144.5 L814.0,154.7 L813.7,165.0 L813.7,175.4 L813.9,186.0 L814.3,196.6 L814.8,207.1 L815.3,217.6 L815.8,228.0 L816.1,238.2 L816.4,248.2 L816.4,257.8 L816.2,267.1 L815.6,276.0 L814.6,284.4 L813.3,292.3 L811.4,299.5 L809.1,306.0 L806.2,311.8 L802.9,316.8 L798.9,321.1 L794.3,324.6 Z"/><path class="branch bz3" data-lit-slide="5" d="M807.6,346.3 L813.1,344.5 L817.9,342.4 L822.0,340.0 L825.6,337.2 L828.6,334.1 L830.9,330.8 L832.6,327.3 L833.8,323.7 L834.4,320.0 L834.7,316.4 L834.6,312.8 L834.2,309.2 L833.7,305.6 L833.0,302.1 L832.3,298.5 L831.5,295.0 L830.7,291.5 L829.9,288.1 L829.3,284.7 L828.7,281.4 L828.4,278.1 L828.3,275.0 L828.4,271.9 L828.8,269.0 L829.5,266.2 L830.6,263.4 L825.4,260.6 L823.7,264.0 L822.5,267.5 L821.6,271.0 L821.2,274.7 L821.1,278.4 L821.2,282.1 L821.4,285.8 L821.9,289.4 L822.4,293.1 L822.9,296.6 L823.4,300.2 L823.9,303.6 L824.3,306.9 L824.5,310.1 L824.6,313.0 L824.4,315.8 L824.0,318.4 L823.3,320.7 L822.5,322.8 L821.3,324.7 L819.8,326.4 L817.9,328.1 L815.5,329.6 L812.5,331.1 L808.8,332.5 L804.4,333.7 Z"/><path class="branch bz3" data-lit-slide="99" d="M804.4,366.3 L808.8,367.5 L812.5,368.9 L815.5,370.4 L817.9,371.9 L819.8,373.6 L821.3,375.3 L822.5,377.2 L823.3,379.3 L824.0,381.6 L824.4,384.2 L824.6,387.0 L824.5,389.9 L824.3,393.1 L823.9,396.4 L823.4,399.8 L822.9,403.4 L822.4,406.9 L821.9,410.6 L821.4,414.2 L821.2,417.9 L821.1,421.6 L821.2,425.3 L821.6,429.0 L822.5,432.5 L823.7,436.0 L825.4,439.4 L830.6,436.6 L829.5,433.8 L828.8,431.0 L828.4,428.1 L828.3,425.0 L828.4,421.9 L828.7,418.6 L829.3,415.3 L829.9,411.9 L830.7,408.5 L831.5,405.0 L832.3,401.5 L833.0,397.9 L833.7,394.4 L834.2,390.8 L834.6,387.2 L834.7,383.6 L834.4,380.0 L833.8,376.3 L832.6,372.7 L830.9,369.2 L828.6,365.9 L825.6,362.8 L822.0,360.0 L817.9,357.6 L813.1,355.5 L807.6,353.7 Z"/><path class="branch bz3" data-lit-slide="99" d="M794.3,375.4 L798.9,378.9 L802.9,383.2 L806.2,388.2 L809.1,394.0 L811.4,400.5 L813.3,407.7 L814.6,415.6 L815.6,424.0 L816.2,432.9 L816.4,442.2 L816.4,451.8 L816.1,461.8 L815.8,472.0 L815.3,482.4 L814.8,492.9 L814.3,503.4 L813.9,514.0 L813.7,524.6 L813.7,535.0 L814.0,545.3 L814.6,555.5 L815.7,565.3 L817.2,574.9 L819.2,584.1 L821.9,592.9 L825.3,601.2 L830.7,598.8 L827.9,590.9 L825.6,582.5 L823.9,573.7 L822.7,564.5 L822.0,555.0 L821.6,545.1 L821.6,535.0 L821.9,524.8 L822.3,514.4 L823.0,503.9 L823.7,493.4 L824.5,482.9 L825.2,472.5 L825.9,462.2 L826.4,452.1 L826.7,442.2 L826.7,432.6 L826.4,423.2 L825.7,414.2 L824.4,405.6 L822.6,397.4 L820.2,389.6 L816.9,382.4 L812.8,375.7 L807.8,369.7 L801.7,364.6 Z"/></svg><div class="mm-root" style="left:48.1%;top:50%" aria-hidden="true"><span class="mm-root-small">單元 9</span><b>函數</b><span class="mm-root-sub"><i>f</i>(<i>x</i>)：一次與二次</span></div><span class="mm-note" style="left:38.5%;top:29%;transform:translate(-50%,-50%) rotate(-24deg)">先認識它</span><span class="mm-note" style="left:36%;top:66.5%;transform:translate(-50%,-50%) rotate(20deg)">第一種函數</span><span class="mm-note" style="left:63%;top:40.5%;transform:translate(-50%,-50%) rotate(-6deg)"><i>x</i> 升到二次，彎成拋物線</span><button class="mm-node z1 main d-n1" data-goto="1" data-slide="1" style="left:24.5%;top:18.6%" aria-label="函數是什麼？，前往這一頁"><span class="mm-badge">1</span><span class="mm-check" aria-hidden="true">✓</span><b>函數是什麼？</b><span class="mm-desc">一個 <i>x</i> 只能對應一個 <i>y</i></span></button><button class="mm-node z2 main d-n2" data-goto="2" data-slide="2" style="left:24.5%;top:75%" aria-label="一次函數，前往這一頁"><span class="mm-badge">2</span><span class="mm-check" aria-hidden="true">✓</span><b>一次函數</b><span class="mm-desc"><i>y</i> = <i>ax</i> + <i>b</i>（直線）</span></button><button class="mm-node z2 sub d-n2a" data-goto="2" data-slide="2" style="left:12%;top:57.1%" aria-label="斜率與截距，前往這一頁"><span class="mm-check" aria-hidden="true">✓</span><b>斜率與截距</b><span class="mm-desc"><i>a</i> 看傾斜，<i>b</i> 看交點</span></button><button class="mm-node z2 sub d-n2b" data-goto="2" data-slide="2" style="left:12%;top:92.1%" aria-label="直線函數的圖形，前往這一頁"><span class="mm-check" aria-hidden="true">✓</span><b>直線函數的圖形</b><span class="mm-desc">圖形是一條直線</span></button><button class="mm-node z3 main d-n3" data-goto="3" data-slide="3" style="left:69.7%;top:50%" aria-label="二次函數，前往這一頁"><span class="mm-badge">3</span><span class="mm-check" aria-hidden="true">✓</span><b>二次函數</b><span class="mm-desc"><i>y</i> = <i>ax</i><sup>2</sup> + <i>bx</i> + <i>c</i>（拋物線）</span></button><button class="mm-node z3 sub d-n31" data-goto="3" data-slide="3" style="left:88.5%;top:13.6%" aria-label="性質與配方法，前往這一頁"><span class="mm-badge">3-1</span><span class="mm-check" aria-hidden="true">✓</span><b>性質與配方法</b><span class="mm-desc">開口、頂點、對稱軸</span></button><button class="mm-node z3 sub d-n32" data-goto="5" data-slide="5" style="left:88.5%;top:37.4%" aria-label="平移，前往這一頁"><span class="mm-badge">3-2</span><span class="mm-check" aria-hidden="true">✓</span><b>平移</b><span class="mm-desc">形狀不變，頂點搬家</span></button><div class="mm-node z3 sub d-n33 soon" data-slide="8" style="left:88.5%;top:62.6%" aria-label="最大值與最小值，即將推出"><span class="mm-badge">3-3</span><span class="mm-check" aria-hidden="true">✓</span><b>最大值與最小值</b><span class="mm-soon">即將推出</span><span class="mm-desc">頂點是最高／最低點</span></div><div class="mm-node z3 sub d-n34 soon" data-slide="9" style="left:88.5%;top:86.4%" aria-label="恆正恆負，即將推出"><span class="mm-badge">3-4</span><span class="mm-check" aria-hidden="true">✓</span><b>恆正恆負</b><span class="mm-soon">即將推出</span><span class="mm-desc">與 <i>x</i> 軸的位置關係</span></div></div>
-  <div class="mindmap mm-mobile"><svg class="mm-svg" viewBox="0 0 420 880" preserveAspectRatio="none" aria-hidden="true"><circle cx="52" cy="90" r="4" fill="#0e9aa7" opacity=".4"/><circle cx="368" cy="170" r="4" fill="#e8930c" opacity=".4"/><circle cx="52" cy="440" r="4" fill="#6c5ce7" opacity=".4"/><circle cx="368" cy="760" r="4" fill="#0e9aa7" opacity=".4"/><circle cx="60" cy="770" r="3.5" fill="#e8930c" opacity=".4"/><path class="branch bz1" data-lit-slide="1" d="M182.7,109.5 L178.3,112.6 L174.1,115.8 L170.2,118.9 L166.5,122.1 L163.0,125.2 L159.7,128.4 L156.6,131.6 L153.8,134.8 L151.1,138.0 L148.5,141.1 L146.2,144.3 L144.0,147.5 L142.0,150.6 L140.2,153.7 L138.5,156.9 L137.0,159.9 L135.5,163.0 L134.3,166.0 L133.1,169.0 L132.0,172.0 L131.1,174.9 L130.2,177.8 L129.5,180.6 L128.8,183.4 L128.2,186.1 L127.7,188.8 L136.3,191.2 L137.2,188.8 L138.2,186.3 L139.2,183.9 L140.3,181.4 L141.5,178.9 L142.7,176.4 L144.0,173.9 L145.4,171.4 L146.9,168.9 L148.5,166.4 L150.2,163.9 L152.0,161.4 L154.0,158.9 L156.0,156.4 L158.2,153.9 L160.6,151.3 L163.0,148.8 L165.7,146.3 L168.5,143.8 L171.5,141.3 L174.6,138.8 L178.0,136.3 L181.5,133.9 L185.2,131.4 L189.2,128.9 L193.3,126.5 Z"/><path class="branch bz2" data-lit-slide="2" d="M120.9,258.2 L119.2,262.2 L117.8,266.1 L116.8,269.9 L116.3,273.5 L116.1,277.0 L116.2,280.4 L116.6,283.5 L117.3,286.5 L118.1,289.4 L119.1,292.0 L120.1,294.5 L121.2,296.9 L122.2,299.1 L123.2,301.3 L124.2,303.4 L125.1,305.4 L125.9,307.4 L126.5,309.3 L127.0,311.3 L127.3,313.3 L127.4,315.3 L127.3,317.5 L127.0,319.8 L126.4,322.2 L125.4,324.9 L124.1,327.8 L131.9,332.2 L133.8,328.8 L135.4,325.5 L136.5,322.2 L137.3,319.0 L137.8,315.8 L137.9,312.8 L137.8,309.8 L137.4,307.0 L136.8,304.3 L136.2,301.6 L135.4,299.1 L134.6,296.7 L133.8,294.4 L133.0,292.1 L132.3,289.9 L131.7,287.8 L131.2,285.7 L130.8,283.7 L130.6,281.7 L130.6,279.7 L130.7,277.7 L131.1,275.6 L131.6,273.4 L132.4,271.1 L133.6,268.5 L135.1,265.8 Z"/><path class="branch bz2" data-lit-slide="2" d="M184.8,354.7 L188.2,352.5 L191.3,350.4 L194.2,348.4 L196.9,346.4 L199.4,344.5 L201.7,342.6 L203.8,340.9 L205.8,339.1 L207.7,337.5 L209.4,335.9 L211.0,334.4 L212.5,333.0 L213.9,331.7 L215.2,330.4 L216.4,329.1 L217.7,328.0 L218.8,326.9 L220.0,325.9 L221.2,324.9 L222.4,324.0 L223.6,323.1 L224.8,322.3 L226.2,321.5 L227.6,320.8 L229.1,320.1 L230.7,319.4 L229.3,314.6 L227.3,315.1 L225.5,315.7 L223.8,316.4 L222.1,317.0 L220.5,317.8 L218.9,318.6 L217.4,319.5 L216.0,320.4 L214.5,321.3 L213.1,322.3 L211.6,323.4 L210.1,324.5 L208.6,325.6 L207.1,326.8 L205.5,328.0 L203.8,329.3 L202.0,330.6 L200.1,332.0 L198.1,333.4 L195.9,334.9 L193.6,336.5 L191.1,338.1 L188.5,339.8 L185.6,341.6 L182.5,343.4 L179.2,345.3 Z"/><path class="branch bz2" data-lit-slide="2" d="M179.2,384.7 L182.5,386.6 L185.6,388.4 L188.5,390.2 L191.1,391.9 L193.6,393.5 L195.9,395.1 L198.1,396.6 L200.1,398.0 L202.0,399.4 L203.8,400.7 L205.5,402.0 L207.1,403.2 L208.6,404.4 L210.1,405.5 L211.6,406.6 L213.1,407.7 L214.5,408.7 L216.0,409.6 L217.4,410.5 L218.9,411.4 L220.5,412.2 L222.1,413.0 L223.8,413.6 L225.5,414.3 L227.3,414.9 L229.3,415.4 L230.7,410.6 L229.1,409.9 L227.6,409.2 L226.2,408.5 L224.8,407.7 L223.6,406.9 L222.4,406.0 L221.2,405.1 L220.0,404.1 L218.8,403.1 L217.7,402.0 L216.4,400.9 L215.2,399.6 L213.9,398.3 L212.5,397.0 L211.0,395.6 L209.4,394.1 L207.7,392.5 L205.8,390.9 L203.8,389.1 L201.7,387.4 L199.4,385.5 L196.9,383.6 L194.2,381.6 L191.3,379.6 L188.2,377.5 L184.8,375.3 Z"/><path class="branch bz3" data-lit-slide="3" d="M120.3,399.7 L117.9,409.4 L116.0,419.1 L114.7,428.8 L114.0,438.4 L113.7,447.9 L113.8,457.4 L114.3,466.7 L115.0,476.0 L116.1,485.3 L117.3,494.4 L118.6,503.4 L120.1,512.4 L121.6,521.3 L123.1,530.0 L124.5,538.7 L125.8,547.3 L127.0,555.7 L128.0,564.0 L128.7,572.3 L129.2,580.4 L129.3,588.3 L129.0,596.2 L128.4,603.9 L127.2,611.5 L125.5,619.0 L123.3,626.3 L132.7,629.7 L135.4,621.7 L137.5,613.6 L139.0,605.3 L139.9,597.0 L140.5,588.6 L140.6,580.1 L140.3,571.6 L139.8,563.0 L139.0,554.3 L138.0,545.6 L136.9,536.9 L135.7,528.1 L134.4,519.2 L133.2,510.4 L132.0,501.5 L130.9,492.6 L129.9,483.7 L129.2,474.8 L128.6,465.9 L128.4,457.1 L128.5,448.2 L129.0,439.4 L129.9,430.6 L131.3,421.8 L133.2,413.0 L135.7,404.3 Z"/><path class="branch bz3" data-lit-slide="3" d="M186.4,648.3 L190.0,643.1 L193.3,638.0 L196.3,632.9 L199.1,627.9 L201.6,622.9 L204.0,618.0 L206.1,613.2 L208.1,608.4 L209.9,603.8 L211.5,599.2 L213.0,594.8 L214.5,590.4 L215.8,586.1 L217.0,582.0 L218.2,578.0 L219.4,574.1 L220.5,570.4 L221.6,566.8 L222.7,563.3 L223.9,560.0 L225.0,556.9 L226.3,553.9 L227.5,551.0 L228.9,548.4 L230.4,545.9 L232.0,543.6 L228.0,540.4 L226.1,542.9 L224.2,545.6 L222.5,548.4 L220.9,551.3 L219.4,554.4 L217.9,557.7 L216.5,561.0 L215.1,564.5 L213.8,568.1 L212.4,571.8 L211.1,575.7 L209.7,579.6 L208.2,583.6 L206.7,587.7 L205.1,591.9 L203.4,596.1 L201.6,600.5 L199.6,604.9 L197.6,609.3 L195.3,613.8 L192.9,618.4 L190.3,623.0 L187.5,627.6 L184.4,632.3 L181.1,637.0 L177.6,641.7 Z"/><path class="branch bz3" data-lit-slide="5" d="M188.2,662.0 L191.6,660.4 L194.8,658.7 L197.7,657.1 L200.4,655.5 L202.9,653.8 L205.2,652.2 L207.3,650.6 L209.2,649.1 L211.0,647.5 L212.6,646.0 L214.1,644.6 L215.5,643.1 L216.8,641.7 L218.0,640.4 L219.1,639.1 L220.2,637.9 L221.2,636.7 L222.1,635.6 L223.1,634.5 L224.1,633.5 L225.1,632.5 L226.1,631.6 L227.2,630.7 L228.3,629.9 L229.6,629.1 L231.0,628.3 L229.0,623.7 L227.3,624.4 L225.6,625.1 L224.1,625.9 L222.6,626.8 L221.3,627.7 L219.9,628.6 L218.6,629.6 L217.4,630.6 L216.2,631.7 L215.0,632.7 L213.7,633.8 L212.5,634.9 L211.2,636.0 L209.9,637.1 L208.5,638.3 L207.0,639.4 L205.4,640.6 L203.7,641.8 L201.8,643.0 L199.9,644.2 L197.7,645.5 L195.4,646.7 L192.8,648.0 L190.1,649.3 L187.1,650.6 L183.8,652.0 Z"/><path class="branch bz3" data-lit-slide="99" d="M183.8,678.0 L187.1,679.4 L190.1,680.7 L192.8,682.0 L195.3,683.3 L197.7,684.6 L199.8,685.8 L201.8,687.1 L203.6,688.3 L205.3,689.5 L206.9,690.8 L208.3,692.0 L209.7,693.2 L211.1,694.5 L212.3,695.7 L213.5,696.9 L214.7,698.2 L215.9,699.5 L217.1,700.7 L218.3,702.0 L219.6,703.3 L220.9,704.6 L222.2,705.9 L223.6,707.2 L225.1,708.5 L226.7,709.7 L228.5,711.0 L231.5,707.0 L230.1,705.7 L228.8,704.4 L227.6,703.1 L226.5,701.8 L225.5,700.5 L224.4,699.1 L223.4,697.8 L222.4,696.4 L221.4,695.0 L220.4,693.5 L219.3,692.1 L218.2,690.6 L216.9,689.0 L215.7,687.5 L214.2,685.9 L212.7,684.3 L211.1,682.7 L209.3,681.1 L207.3,679.5 L205.2,677.9 L202.9,676.2 L200.4,674.6 L197.7,672.9 L194.8,671.3 L191.6,669.6 L188.2,668.0 Z"/><path class="branch bz3" data-lit-slide="99" d="M177.6,688.3 L181.1,693.0 L184.4,697.8 L187.4,702.5 L190.2,707.2 L192.9,712.0 L195.3,716.7 L197.5,721.4 L199.6,726.0 L201.6,730.6 L203.4,735.2 L205.1,739.7 L206.7,744.1 L208.2,748.5 L209.6,752.7 L211.0,756.9 L212.4,761.0 L213.8,765.0 L215.1,768.8 L216.5,772.6 L217.9,776.2 L219.3,779.6 L220.9,783.0 L222.5,786.1 L224.2,789.1 L226.0,791.9 L228.0,794.5 L232.0,791.5 L230.4,789.0 L228.9,786.4 L227.6,783.6 L226.3,780.6 L225.1,777.4 L223.9,774.0 L222.7,770.4 L221.6,766.7 L220.5,762.9 L219.4,758.9 L218.3,754.7 L217.1,750.4 L215.8,746.0 L214.5,741.5 L213.1,736.9 L211.5,732.2 L209.9,727.4 L208.1,722.5 L206.1,717.6 L204.0,712.6 L201.6,707.5 L199.1,702.4 L196.3,697.3 L193.3,692.1 L190.0,686.9 L186.4,681.7 Z"/></svg><div class="mm-root" style="left:50%;top:9.7%" aria-hidden="true"><span class="mm-root-small">單元 9</span><b>函數</b><span class="mm-root-sub"><i>f</i>(<i>x</i>)：一次與二次</span></div><button class="mm-node z1 main m-n1" data-goto="1" data-slide="1" style="left:30.5%;top:25.6%" aria-label="函數是什麼？，前往這一頁"><span class="mm-badge">1</span><span class="mm-check" aria-hidden="true">✓</span><b>函數是什麼？</b><span class="mm-desc">一個 <i>x</i> 只能對應一個 <i>y</i></span></button><button class="mm-node z2 main m-n2" data-goto="2" data-slide="2" style="left:30.5%;top:41.5%" aria-label="一次函數，前往這一頁"><span class="mm-badge">2</span><span class="mm-check" aria-hidden="true">✓</span><b>一次函數</b><span class="mm-desc"><i>y</i> = <i>ax</i> + <i>b</i>（直線）</span></button><button class="mm-node z2 sub m-n2a" data-goto="2" data-slide="2" style="left:73.3%;top:35.8%" aria-label="斜率與截距，前往這一頁"><span class="mm-check" aria-hidden="true">✓</span><b>斜率與截距</b><span class="mm-desc"><i>a</i> 看傾斜，<i>b</i> 看交點</span></button><button class="mm-node z2 sub m-n2b" data-goto="2" data-slide="2" style="left:73.3%;top:47.2%" aria-label="直線函數的圖形，前往這一頁"><span class="mm-check" aria-hidden="true">✓</span><b>直線函數的圖形</b><span class="mm-desc">圖形是一條直線</span></button><button class="mm-node z3 main m-n3" data-goto="3" data-slide="3" style="left:30.5%;top:75.6%" aria-label="二次函數，前往這一頁"><span class="mm-badge">3</span><span class="mm-check" aria-hidden="true">✓</span><b>二次函數</b><span class="mm-desc"><i>y</i> = <i>ax</i><sup>2</sup> + <i>bx</i> + <i>c</i>（拋物線）</span></button><button class="mm-node z3 sub m-n31" data-goto="3" data-slide="3" style="left:73.3%;top:61.4%" aria-label="性質與配方法，前往這一頁"><span class="mm-badge">3-1</span><span class="mm-check" aria-hidden="true">✓</span><b>性質與配方法</b><span class="mm-desc">開口、頂點、對稱軸</span></button><button class="mm-node z3 sub m-n32" data-goto="5" data-slide="5" style="left:73.3%;top:71%" aria-label="平移，前往這一頁"><span class="mm-badge">3-2</span><span class="mm-check" aria-hidden="true">✓</span><b>平移</b><span class="mm-desc">形狀不變，頂點搬家</span></button><div class="mm-node z3 sub m-n33 soon" data-slide="8" style="left:73.3%;top:80.7%" aria-label="最大值與最小值，即將推出"><span class="mm-badge">3-3</span><span class="mm-check" aria-hidden="true">✓</span><b>最大值與最小值</b><span class="mm-soon">即將推出</span><span class="mm-desc">頂點是最高／最低點</span></div><div class="mm-node z3 sub m-n34 soon" data-slide="9" style="left:73.3%;top:90.3%" aria-label="恆正恆負，即將推出"><span class="mm-badge">3-4</span><span class="mm-check" aria-hidden="true">✓</span><b>恆正恆負</b><span class="mm-soon">即將推出</span><span class="mm-desc">與 <i>x</i> 軸的位置關係</span></div></div>
+  <div class="mm-top">
+    <span class="route-order">學習順序：<span class="ro1">1 函數是什麼？</span> → <span class="ro2">2 一次函數</span> → <span class="ro3">3 二次函數</span></span>
+    <span class="mm-progress" id="mapProgress" aria-live="polite">已走過 0／4 個主題</span>
+  </div>
 
-    <p class="hint">每一頁先自己想一想，再打開解答對照；卡住了就勾選不懂的小觀念，回頭補齊再重做。走過的枝會亮起來並打勾，回到這一頁，就能看到自己在哪裡、還剩哪幾枝沒走。</p>
+  <div class="board">
+    <div class="board-head"><span>▶ 從第 1 站開始，照著箭頭順序走</span><span class="bh-sub">每個大框下面，是這一站的分支重點 ↓</span></div>
+    <div class="board-route">
+
+      <article class="stage-box z1">
+        <button class="mm-node main" data-goto="1" data-slide="1" aria-label="第 1 站，函數是什麼？，前往這一頁">
+          <span class="next-flag" aria-hidden="true">下一步</span><span class="mm-check" aria-hidden="true">✓</span>
+          <span class="step-badge">第 1 站</span>
+          <b>函數是什麼？</b>
+          <span class="mm-desc">先弄懂「函數」這個概念</span>
+        </button>
+        <div class="branch-list">
+          <p class="branch-cap">這一站的重點</p>
+          <button class="mm-node sub" data-goto="1" data-slide="1" aria-label="1-1，一個 x 對應一個 y，前往這一頁">
+            <span class="sub-no">1-1</span>
+            <span class="sub-text"><b>唯一確定</b><span class="mm-desc">一個 <i>x</i> 只能對應一個 <i>y</i>，不可「一對多」</span></span>
+            <span class="mm-check" aria-hidden="true">✓</span>
+          </button>
+          <div class="sub-arrow branch" data-lit-slide="1" aria-hidden="true">↓</div>
+          <button class="mm-node sub" data-goto="1" data-slide="1" aria-label="1-2，鉛直線檢驗，前往這一頁">
+            <span class="sub-no">1-2</span>
+            <span class="sub-text"><b>鉛直線檢驗</b><span class="mm-desc">鉛直線與圖形只能交於一點</span></span>
+            <span class="mm-check" aria-hidden="true">✓</span>
+          </button>
+        </div>
+      </article>
+
+      <div class="stage-arrow branch" data-lit-slide="1" aria-hidden="true">
+        <span class="arrow-why">懂了函數，<br>來認識第一種</span>
+        <span class="arrow-line">➜</span>
+      </div>
+
+      <article class="stage-box z2">
+        <button class="mm-node main" data-goto="2" data-slide="2" aria-label="第 2 站，一次函數，前往這一頁">
+          <span class="next-flag" aria-hidden="true">下一步</span><span class="mm-check" aria-hidden="true">✓</span>
+          <span class="step-badge">第 2 站</span>
+          <b>一次函數</b>
+          <span class="mm-desc"><i>y</i> = <i>ax</i> + <i>b</i>（直線）</span>
+        </button>
+        <div class="branch-list">
+          <p class="branch-cap">這一站的重點</p>
+          <button class="mm-node sub" data-goto="2" data-slide="2" aria-label="2-1，斜率與截距，前往這一頁">
+            <span class="sub-no">2-1</span>
+            <span class="sub-text"><b>斜率與截距</b><span class="mm-desc"><i>a</i> 看傾斜，<i>b</i> 看交點</span></span>
+            <span class="mm-check" aria-hidden="true">✓</span>
+          </button>
+          <div class="sub-arrow branch" data-lit-slide="2" aria-hidden="true">↓</div>
+          <button class="mm-node sub" data-goto="2" data-slide="2" aria-label="2-2，直線函數的圖形，前往這一頁">
+            <span class="sub-no">2-2</span>
+            <span class="sub-text"><b>直線函數的圖形</b><span class="mm-desc">圖形是一條直線</span></span>
+            <span class="mm-check" aria-hidden="true">✓</span>
+          </button>
+        </div>
+      </article>
+
+      <div class="stage-arrow branch" data-lit-slide="2" aria-hidden="true">
+        <span class="arrow-why"><i>x</i> 升到二次，<br>彎成拋物線</span>
+        <span class="arrow-line">➜</span>
+      </div>
+
+      <article class="stage-box z3">
+        <button class="mm-node main" data-goto="3" data-slide="3" aria-label="第 3 站，二次函數，前往這一頁">
+          <span class="next-flag" aria-hidden="true">下一步</span><span class="mm-check" aria-hidden="true">✓</span>
+          <span class="step-badge">第 3 站</span>
+          <b>二次函數</b>
+          <span class="mm-desc"><i>y</i> = <i>ax</i><sup>2</sup> + <i>bx</i> + <i>c</i>（拋物線）</span>
+        </button>
+        <div class="branch-list">
+          <p class="branch-cap">這一站的重點，照 3-1 → 3-4</p>
+          <button class="mm-node sub" data-goto="3" data-slide="3" aria-label="3-1，性質與配方法，前往這一頁">
+            <span class="sub-no">3-1</span>
+            <span class="sub-text"><b>性質與配方法</b><span class="mm-desc">開口、頂點、對稱軸</span></span>
+            <span class="mm-check" aria-hidden="true">✓</span>
+          </button>
+          <div class="sub-arrow branch" data-lit-slide="3" aria-hidden="true">↓</div>
+          <button class="mm-node sub" data-goto="5" data-slide="5" aria-label="3-2，平移，前往這一頁">
+            <span class="sub-no">3-2</span>
+            <span class="sub-text"><b>平移</b><span class="mm-desc">形狀不變，頂點搬家</span></span>
+            <span class="mm-check" aria-hidden="true">✓</span>
+          </button>
+          <div class="sub-arrow branch" data-lit-slide="5" aria-hidden="true">↓</div>
+          <div class="mm-node sub soon" data-slide="8" aria-label="3-3，最大值與最小值，即將推出">
+            <span class="sub-no">3-3</span>
+            <span class="sub-text"><b>最大值與最小值<span class="mm-soon">即將推出</span></b><span class="mm-desc">頂點是最高／最低點</span></span>
+            <span class="mm-check" aria-hidden="true">✓</span>
+          </div>
+          <div class="sub-arrow branch" data-lit-slide="99" aria-hidden="true">↓</div>
+          <div class="mm-node sub soon" data-slide="9" aria-label="3-4，恆正恆負，即將推出">
+            <span class="sub-no">3-4</span>
+            <span class="sub-text"><b>恆正恆負<span class="mm-soon">即將推出</span></b><span class="mm-desc">與 <i>x</i> 軸的位置關係</span></span>
+            <span class="mm-check" aria-hidden="true">✓</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+    <p class="hint">每一頁先自己想一想，再打開解答對照；卡住了就勾選不懂的小觀念，回頭補齊再重做。走過的站會打勾、箭頭會亮起來，「下一步」有黃圈標記；回到這一頁，就能看到自己走到哪裡了。</p>
 </section>
 
 <section class="slide" aria-label="函數的定義">
@@ -922,7 +1031,7 @@ mjx-container>svg{max-width:100%;height:auto}
       tocBtn=document.getElementById('tocBtn'),
       tocMenu=document.getElementById('tocMenu'),
       tocWrap=document.getElementById('tocWrap');
-  var stages=['單元心智圖','函數的定義','一次函數','二次函數的定義與性質','配方法練習','二次函數的平移','函數的平移規則','平移規則練習'];
+  var stages=['單元學習地圖','函數的定義','一次函數','二次函數的定義與性質','配方法練習','二次函數的平移','函數的平移規則','平移規則練習'];
   var cur=0;
   var playShift=null, stopShift=null;
   slides.forEach(function(_,i){
@@ -993,7 +1102,7 @@ mjx-container>svg{max-width:100%;height:auto}
     var dx=e.changedTouches[0].clientX-tx; tx=null;
     if(Math.abs(dx)>70) go(cur+(dx<0?1:-1));
   },{passive:true});
-  /* 單元心智圖：走過的枝亮起打勾（只記在這次開啟的記憶體裡） */
+  /* 單元學習地圖：走過的站打勾、箭頭亮起，下一步黃圈標記（只記在這次開啟的記憶體裡） */
   var mapNodes=[].slice.call(document.querySelectorAll('.mm-node'));
   var mapBranches=[].slice.call(document.querySelectorAll('.branch'));
   var mapProgress=document.getElementById('mapProgress'),
@@ -1014,7 +1123,7 @@ mjx-container>svg{max-width:100%;height:auto}
     });
     mapProgress.textContent = litCount>=4
       ? '四個主題都走過了！最大值與最小值、恆正恆負即將推出'
-      : '已走過 '+litCount+'／4 個主題 · 走過的枝會亮起來';
+      : '已走過 '+litCount+'／4 個主題 · 下一步已用黃圈標出';
   }
 
     go(0);
