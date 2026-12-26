@@ -3,39 +3,61 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>數學簡報</title>
+<title>數學重點與自學</title>
 <style>
-body{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;background:#eef3ee;color:#1f2a1f;margin:0;padding:48px 6vw}
-h1{color:#14532d;font-size:clamp(2rem,5vw,3rem);margin-bottom:8px}
-p.sub{color:#4b5563;margin-bottom:36px}
-h2.book{color:#14532d;font-size:1.6rem;border-bottom:3px solid #22c55e;padding-bottom:8px;margin:36px 0 18px;max-width:720px}
-a.card{display:block;background:#fff;border-radius:16px;padding:24px 28px;box-shadow:0 4px 18px rgba(0,0,0,.07);text-decoration:none;color:#1f2a1f;max-width:720px;margin-bottom:16px;border-left:8px solid #22c55e}
-a.card:hover{background:#f0fdf4}
-a.card b{font-size:1.3rem;color:#14532d;display:block;margin-bottom:6px}
-a.card span{color:#4b5563;line-height:1.6}
-.tag{display:inline-block;background:#dcfce7;color:#166534;border-radius:999px;padding:2px 12px;font-size:.85rem;margin-left:8px;vertical-align:middle}
+body{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;background:#f4f6f4;color:#1f2a1f;margin:0;padding:40px 6vw}
+h1{font-size:1.6rem;margin-bottom:6px}
+p.sub{color:#4b5563;margin-bottom:28px}
+p.sub b{color:#1f2a1f}
+h2.book{font-size:1.35rem;display:flex;align-items:center;gap:12px;margin:32px 0 16px}
+h2.book small{font-size:.9rem;color:#6b7280;font-weight:normal}
+h2.book::after{content:"";flex:1;border-top:1px solid #d1d5db}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:#fff;border-radius:14px;padding:20px 22px;text-decoration:none;color:#1f2a1f;border:1px solid #e5e7eb}
+a.card{border-color:#0f766e}
+a.card:hover{background:#f0fdfa}
+.num{color:#0f766e;font-weight:700;font-size:1.05rem;margin-bottom:8px}
+.name{font-size:1.2rem;font-weight:700;margin-bottom:10px}
+.desc{color:#0f766e;font-size:.95rem}
+.card.disabled .num{color:#5f8a8b}
+.card.disabled .name{color:#6b7280}
+.card.disabled .desc{color:#9ca3af}
 </style>
 </head>
 <body>
-<h1>數學簡報</h1>
-<p class="sub">自主學習單：先自己想，卡住就找出不懂的小觀念，再回頭補。</p>
+<h1>數學重點與自學</h1>
+<p class="sub">數學自學簡報，依冊別整理。<b>選一個單元開始。</b></p>
 
-<h2 class="book">第一冊</h2>
+<h2 class="book">第一冊 <small>1 個單元</small></h2>
+<div class="grid">
 <a class="card" href="1-unit9.html">
-<b>單元 9　一次與二次函數<span class="tag">自主學習單</span></b>
-<span>函數的定義、一次函數、二次函數的性質與平移、最大值與最小值、恆正與恆負</span>
+<div class="num">1-09</div>
+<div class="name">一次與二次函數</div>
+<div class="desc">學習地圖＋學習單・共 8 頁 →</div>
 </a>
+</div>
 
-<h2 class="book">第三冊</h2>
+<h2 class="book">第三冊 <small>10 個單元</small></h2>
+<div class="grid">
+<div class="card disabled"><div class="num">3-01</div><div class="name">弧度量與扇形</div><div class="desc">即將推出</div></div>
+<div class="card disabled"><div class="num">3-02</div><div class="name">三角函數的圖形</div><div class="desc">即將推出</div></div>
+<div class="card disabled"><div class="num">3-03</div><div class="name">和角公式</div><div class="desc">即將推出</div></div>
+<div class="card disabled"><div class="num">3-04</div><div class="name">三角函數的疊合</div><div class="desc">即將推出</div></div>
+<div class="card disabled"><div class="num">3-05</div><div class="name">指數函數與其圖形</div><div class="desc">即將推出</div></div>
+<div class="card disabled"><div class="num">3-06</div><div class="name">對數律</div><div class="desc">即將推出</div></div>
+<div class="card disabled"><div class="num">3-07</div><div class="name">對數函數與其圖形</div><div class="desc">即將推出</div></div>
 <a class="card" href="3-unit8.html">
-<b>3-08　平面向量<span class="tag">自主學習單</span></b>
-<span>範例 12：線性組合 OP = x OA + y OB，P 點所成的圖形（雨刷動畫）</span>
+<div class="num">3-08</div>
+<div class="name">平面向量</div>
+<div class="desc">學習地圖（目錄）＋範例 12 →</div>
 </a>
-
 <a class="card" href="3-unit9.html">
-<b>3-09　向量的內積<span class="tag">學習地圖</span></b>
-<span>目錄頁：內積的定義、小應用（垂直）、內積的性質、內積的應用（外心、垂心、正射影）</span>
+<div class="num">3-09</div>
+<div class="name">向量的內積</div>
+<div class="desc">學習地圖（目錄）→</div>
 </a>
+<div class="card disabled"><div class="num">3-10</div><div class="name">行列式與面積</div><div class="desc">即將推出</div></div>
+</div>
 
 </body>
 </html>
