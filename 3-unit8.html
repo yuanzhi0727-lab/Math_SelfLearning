@@ -1,0 +1,1536 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>3-08 平面向量｜數學簡報</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&amp;family=Noto+Serif+TC:wght@700;900&amp;display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f4f6f8; --surface:#ffffff; --surface2:#eef3f6; --ink:#16283a; --muted:#5b6f82;
+    --line:#d8e2ea; --navy:#173a5e; --teal:#0e7c86; --teal-soft:rgba(14,124,134,.20);
+    --teal-softer:rgba(14,124,134,.10); --coral:#e4572e; --coral-soft:rgba(228,87,46,.10);
+    --amber:#d98a06;
+    --amber-soft:rgba(217,138,6,.22);
+    --shadow:0 10px 30px rgba(23,58,94,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e1620; --surface:#16222f; --surface2:#1b2b3c; --ink:#e8f0f6; --muted:#a3b6c6;
+      --line:#2a3d50; --navy:#9fc6ea; --teal:#3ec6d4; --teal-soft:rgba(62,198,212,.28);
+      --teal-softer:rgba(62,198,212,.14); --coral:#ff8a5c; --coral-soft:rgba(255,138,92,.14);
+      --amber:#f2b04a;
+      --amber-soft:rgba(242,176,74,.26);
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+    line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button{font:inherit; cursor:pointer; min-height:44px}
+  .wrap{max-width:980px;margin:0 auto;padding:20px 16px 56px}
+  .hidden{display:none !important}
+
+  /* ---------- home ---------- */
+  .intro{font-size:1.05rem;color:var(--muted);margin:6px 2px 22px}
+  .intro strong{color:var(--ink)}
+  h2.book{
+    font-size:1.25rem;margin:30px 2px 12px;display:flex;align-items:baseline;gap:10px;
+  }
+  h2.book .count{font-size:.85rem;color:var(--muted);font-weight:500}
+  h2.book::after{content:"";flex:1;height:1px;background:var(--line);align-self:center}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+  @media (max-width:560px){ .grid{grid-template-columns:1fr 1fr;gap:10px} }
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:16px;text-align:left;width:100%;color:var(--ink);
+    display:flex;flex-direction:column;gap:6px;min-height:108px;
+  }
+  .card .code{font-weight:800;color:var(--teal);letter-spacing:.04em;font-size:.95rem}
+  .card .name{font-size:1.08rem;font-weight:700;line-height:1.4}
+  .card .tag{margin-top:auto;font-size:.82rem;color:var(--muted)}
+  .card.ready{border-color:var(--teal);box-shadow:var(--shadow)}
+  .card.ready .tag{color:var(--teal);font-weight:700}
+  .card.soon{opacity:.62}
+  .card.wide{min-height:0}
+  @media (hover:hover){ .card.ready:hover{transform:translateY(-2px)} }
+  .card.ready{transition:transform .15s ease}
+
+  /* ---------- unit page ---------- */
+  .back{
+    background:none;border:none;color:var(--teal);font-weight:700;
+    padding:8px 4px;margin-left:-4px;font-size:1rem;
+  }
+  .unit-kicker{color:var(--teal);font-weight:800;letter-spacing:.06em;margin:8px 0 2px}
+  h1{font-size:1.9rem;margin:0 0 16px;line-height:1.3}
+  .panel{
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;
+    padding:16px 20px;margin-bottom:16px;box-shadow:var(--shadow);
+  }
+  @media (max-width:560px){ .panel{padding:14px} h1{font-size:1.6rem} }
+  .panel h2{font-size:1.15rem;margin:0 0 12px}
+  .problem p{margin:6px 0;font-size:1.06rem}
+  .katex{font-size:1.06em}
+  .katex svg{fill:currentColor;stroke:currentColor}
+  .problem .katex{white-space:normal}
+
+  /* 三幕切換 */
+  .acts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+  .acts button{
+    border:1.5px solid var(--line);background:var(--surface2);color:var(--muted);
+    border-radius:11px;padding:7px 2px;line-height:1.35;font-weight:700;
+  }
+  .acts button .n{display:block;font-size:.78rem;font-weight:600}
+  .acts button .t{display:block;font-size:.98rem}
+  .acts button[aria-current="true"]{
+    background:var(--teal-softer);border-color:var(--teal);color:var(--ink);
+  }
+  .acts button[aria-current="true"] .n{color:var(--teal)}
+
+  /* 公式＋圖黏在上方：捲到滑桿時也看得到圖，邊拉邊看 */
+  .sticky-head{
+    position:sticky;top:6px;z-index:20;background:var(--surface);
+    padding:6px 0 2px;margin-top:-6px;
+    box-shadow:0 10px 14px -12px rgba(23,58,94,.35);
+  }
+  /* 目前公式 */
+  .formula-box{
+    background:var(--surface2);border-radius:12px;padding:7px 8px 6px;
+    text-align:center;margin-bottom:8px;
+  }
+  .formula{font-size:1.18rem;line-height:1.45;overflow-x:auto;overflow-y:hidden}
+  .formula .katex{font-size:1.08em}
+  .formula-range{color:var(--muted);font-size:.88rem;margin-top:0;font-weight:600}
+  @media (max-width:560px){ .formula{font-size:1.05rem} }
+
+  .stage{background:var(--surface2);border-radius:12px;padding:4px 2px 0}
+  /* 圖高以畫面高度為上限，公式、圖、滑桿盡量同框 */
+  svg.plot{display:block;width:min(100%,720px);height:auto;max-height:min(42vh,400px);margin:0 auto}
+  @media (max-width:560px){ svg.plot{max-height:36vh} }
+  .fill-upper{fill:var(--teal-soft)}
+  .fill-lower{fill:var(--amber-soft)}
+  .edge{fill:none;stroke:var(--teal);stroke-width:2;stroke-dasharray:5 5;opacity:.75}
+  .boundary{fill:none;stroke:var(--teal);stroke-width:3.2;stroke-linejoin:round}
+  .vec-a{stroke:var(--teal);stroke-width:3.6;fill:none;stroke-linecap:round}
+  .vec-b{stroke:var(--amber);stroke-width:3.6;fill:none;stroke-linecap:round}
+  .oa-hi{stroke:var(--coral);stroke-width:9;stroke-linecap:round;opacity:.28}
+  .trail{stroke:var(--coral);stroke-width:4.6;stroke-linecap:round;fill:none}
+  .many-line{stroke:var(--teal);stroke-width:2}
+  .construct{stroke:var(--muted);stroke-width:2;stroke-dasharray:5 5;fill:none}
+  .construct-dot{fill:var(--surface);stroke:var(--muted);stroke-width:2}
+  .op-arrow{stroke:var(--coral);stroke-width:2.6;stroke-dasharray:1 7;stroke-linecap:round;fill:none}
+  .wiper{stroke:var(--coral);stroke-width:5;stroke-linecap:round}
+  .pt{fill:var(--surface);stroke:var(--ink);stroke-width:2.2}
+  .pt-p{fill:var(--coral);stroke:var(--surface);stroke-width:2.4}
+  .p-halo{fill:var(--coral);opacity:.16}
+  @media (prefers-reduced-motion: no-preference){
+    .p-halo{animation:halo 1.8s ease-in-out infinite}
+    @keyframes halo{0%,100%{opacity:.10}50%{opacity:.24}}
+  }
+  .pt-label{fill:var(--ink);font-size:19px;font-weight:700}
+  .p-label{fill:var(--coral);font-size:20px;font-weight:800;font-style:italic}
+  .p-note{fill:var(--coral);font-size:16.5px;font-weight:800}
+  .oa-dot{fill:var(--coral)}
+  .mid-mark{fill:none;stroke:var(--coral);stroke-width:2.6}
+
+  .progress{height:5px;background:var(--line);border-radius:99px;margin:8px 4px 2px;overflow:hidden}
+  .progress i{display:block;height:100%;width:0;background:var(--teal);border-radius:99px;transition:width .3s ease}
+
+  .caption{font-size:1.04rem;font-weight:700;margin:8px 2px 2px;min-height:2.4em}
+  .caption .hl{color:var(--coral)}
+  .caption .hl-teal{color:var(--teal)}
+  .caption .hl-amber{color:var(--amber)}
+
+  .nav-row{display:flex;gap:10px;align-items:stretch;margin-top:12px}
+  .btn-primary{
+    background:var(--teal);color:#fff;border:none;border-radius:11px;
+    padding:10px 22px;font-weight:800;font-size:1.05rem;
+  }
+  @media (prefers-color-scheme: dark){ .btn-primary{color:#07222a} }
+  .btn-next{flex:1}
+  .btn-ghost{
+    background:transparent;color:var(--ink);border:1.5px solid var(--line);
+    border-radius:11px;padding:10px 16px;font-weight:700;
+  }
+  .btn-ghost:disabled{opacity:.4;cursor:default}
+  .step-meta{color:var(--muted);font-size:.88rem;text-align:center;margin-top:8px}
+  .skip-row{text-align:center;margin-top:2px}
+  .skip-row button{
+    background:none;border:none;color:var(--muted);font-size:.92rem;
+    text-decoration:underline;text-underline-offset:3px;padding:6px 10px;
+  }
+
+  /* 自由探索：滑桿緊接圖與說明下方，先拉先看，其餘控制排在後面 */
+  #free-controls{display:flex;flex-direction:column}
+  #free-controls .traj-toggle{order:0}
+  #free-controls .slider-x{order:1}
+  #free-controls .slider-y{order:2}
+  #free-controls .mode-toggle{order:3}
+  #free-controls .readout{order:4}
+  #free-controls .controls{order:5}
+  #free-controls .skip-row{order:6}
+  .mode-toggle{
+    display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--surface2);
+    border:1px solid var(--line);border-radius:12px;padding:4px;margin:12px 0 8px;
+  }
+  .mode-toggle button{
+    border:none;background:transparent;color:var(--muted);border-radius:9px;
+    font-weight:700;padding:5px 4px;line-height:1.35;min-height:40px;
+  }
+  .mode-toggle button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+  .mode-toggle .sub{display:block;font-size:.78rem;font-weight:500;color:var(--muted)}
+  /* 顯示軌跡勾選：沒勾只有 P 點，勾了才有橘色軌跡線與刷出區域 */
+  .traj-toggle{
+    display:flex;align-items:center;gap:12px;margin-top:12px;cursor:pointer;
+    border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;min-height:56px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .traj-toggle input{
+    width:26px;height:26px;flex:none;margin:0;accent-color:var(--coral);cursor:pointer;
+  }
+  .traj-toggle .tt-main{font-weight:800;font-size:1.05rem;line-height:1.4}
+  .traj-toggle .tt-sub{display:block;font-size:.85rem;font-weight:500;color:var(--muted);line-height:1.45}
+  .traj-toggle:has(input:checked){border-color:var(--coral);background:var(--coral-soft)}
+  .traj-toggle:has(input:focus-visible){outline:3px solid var(--amber);outline-offset:2px}
+  .readout{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 0;
+  }
+  .readout .cell{background:var(--surface2);border-radius:10px;padding:6px 10px;min-width:0}
+  .readout .k{font-size:.78rem;color:var(--muted);font-weight:700}
+  .readout .v{font-size:1.02rem;font-weight:800;font-variant-numeric:tabular-nums}
+  .var{font-style:italic;font-family:Georgia,"Times New Roman",serif}
+  .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+  .controls .btn-primary,.controls .btn-ghost{padding:7px 16px;min-height:40px}
+  .slider-row{margin-top:8px}
+  .slider-row label{font-weight:800;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  /* x 滑桿標籤列：中間放「x 移動軌跡（殘影）」勾選 */
+  .slider-head{font-weight:800;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+  .slider-head .slider-val{margin-left:auto}
+  .slider-row label.ghost-toggle{
+    display:inline-flex;justify-content:flex-start;align-items:center;gap:7px;cursor:pointer;font-weight:700;
+    font-size:.92rem;border:1.5px solid var(--line);border-radius:999px;
+    padding:4px 12px 4px 8px;min-height:36px;-webkit-tap-highlight-color:transparent;
+  }
+  .ghost-toggle input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--teal);cursor:pointer}
+  .ghost-toggle:has(input:checked){border-color:var(--teal);background:var(--teal-softer);color:var(--teal)}
+  .ghost-toggle:has(input:focus-visible){outline:3px solid var(--amber);outline-offset:2px}
+  .ghost-line{stroke:var(--coral);stroke-width:7;stroke-linecap:round;opacity:.20}
+  .ghost-dot{fill:var(--coral)}
+  .slider-row label .hint{font-weight:500;color:var(--muted);font-size:.85rem}
+  input[type="range"]{width:100%;height:36px;accent-color:var(--coral);margin:0;cursor:pointer}
+  #x-slider{accent-color:var(--teal)}
+  #y-slider{accent-color:var(--amber)}
+  .slider-val{font-variant-numeric:tabular-nums;font-size:1.05rem}
+  .slider-val.xv{color:var(--teal)} .slider-val.yv{color:var(--amber)}
+  .qx-dot{fill:var(--surface);stroke:var(--teal);stroke-width:2.6}
+  .qy-dot{fill:var(--surface);stroke:var(--amber);stroke-width:2.6}
+  .ticks{display:flex;justify-content:space-between;color:var(--muted);font-size:.82rem;font-variant-numeric:tabular-nums;margin-top:-8px}
+
+  .steps{margin:0;padding:0;list-style:none;counter-reset:step}
+  .steps li{
+    counter-increment:step;position:relative;padding:10px 0 10px 52px;
+    border-top:1px solid var(--line);
+  }
+  .steps li:first-child{border-top:none}
+  .steps li::before{
+    content:counter(step);position:absolute;left:4px;top:12px;
+    width:32px;height:32px;border-radius:50%;background:var(--teal-softer);
+    color:var(--teal);font-weight:800;display:grid;place-items:center;
+  }
+  .steps .t{font-weight:800}
+  .steps p{margin:2px 0 0;color:var(--muted)}
+
+  details.solution summary{
+    cursor:pointer;font-weight:800;font-size:1.1rem;padding:6px 0;list-style:none;
+    display:flex;justify-content:space-between;align-items:center;min-height:44px;
+  }
+  details.solution summary::-webkit-details-marker{display:none}
+  details.solution summary .chev{color:var(--teal);transition:transform .2s}
+  details.solution[open] summary .chev{transform:rotate(180deg)}
+  .solution-body{border-top:1px solid var(--line);padding-top:12px}
+  .solution-body p{margin:10px 0}
+  .answer{
+    background:var(--teal-softer);border-radius:10px;padding:12px 14px;font-weight:700;
+  }
+
+  /* ================= 3-08 平面向量：目錄頁（學習地圖，樣式同 3-09） ================= */
+  #view-vector{--paper:#ffffff;--ink:#17242e;--muted:#5a6b76;--navy:#123a52;
+    --teal:#0e7c86;--teal-soft:#e2f2f3;--amber:#c47a12;--line:#d7e0e6}
+  @media (prefers-color-scheme:dark){
+    #view-vector{--paper:#16222b;--ink:#e8f0f4;--muted:#9db2be;--navy:#9fd3e8;
+      --teal:#3fc1c9;--teal-soft:#17333a;--amber:#f0b45c;--line:#2b3d49}
+  }
+  #view-vector{font-family:"Noto Sans TC",system-ui,sans-serif;color:var(--ink);
+    font-size:18px;line-height:1.65;min-height:100dvh}
+  #view-vector .dot-deck{max-width:1260px;margin:0 auto;padding:18px 16px 64px}
+  #view-vector .dot-back{font:inherit;font-weight:700;font-size:16px;cursor:pointer;min-height:44px;
+    border-radius:999px;border:2px solid var(--teal);background:var(--paper);color:var(--teal);padding:8px 18px}
+  #view-vector .dot-back:hover{background:var(--teal-soft)}
+  #view-vector .edition{font-size:clamp(15px,2vw,19px);font-weight:700;color:var(--teal);
+    letter-spacing:.35em;margin:18px 0 0}
+  #view-vector h1{font-family:"Noto Serif TC",serif;font-weight:900;line-height:1.25;
+    font-size:clamp(32px,5vw,52px);color:var(--navy);margin:8px 0 6px}
+  #view-vector h1 .unit{color:var(--amber)}
+  #view-vector .sub{font-size:clamp(16px,2.3vw,20px);color:var(--muted);max-width:46em;margin:0}
+  #view-vector .sub strong{color:var(--navy)}
+  #view-vector .route-order{font-weight:900;color:var(--navy);font-size:16.5px;margin:16px 0 0}
+  #view-vector .route-order .ro1{color:#0e9aa7}
+  #view-vector .route-order .ro2{color:#e8930c}
+  #view-vector .route-order .ro3{color:#6c5ce7}
+  #view-vector .route-order .ro4{color:#d6336c}
+  @media (prefers-color-scheme:dark){
+    #view-vector .route-order .ro1{color:#3fc1c9}
+    #view-vector .route-order .ro2{color:#f0b45c}
+    #view-vector .route-order .ro3{color:#b3a6ff}
+    #view-vector .route-order .ro4{color:#ff8fab}
+  }
+  #view-vector .board{margin-top:12px;border:10px solid #8a6844;border-radius:18px;padding:24px 24px 28px;
+    color:#f5f2e7;box-shadow:0 14px 34px rgba(10,30,20,.28),inset 0 0 60px rgba(0,0,0,.35);
+    background:
+      radial-gradient(420px 180px at 18% 12%,rgba(255,255,255,.07),transparent 70%),
+      radial-gradient(520px 220px at 82% 88%,rgba(255,255,255,.06),transparent 70%),
+      linear-gradient(155deg,#22473a,#1b382e 58%,#173026);
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #view-vector .board-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 18px;
+    font-weight:900;font-size:16px;color:#ffd93d;margin-bottom:18px}
+  #view-vector .board-head .bh-sub{color:rgba(245,242,231,.78);font-weight:700}
+  #view-vector .board-route{display:grid;align-items:stretch;
+    grid-template-columns:minmax(0,1.18fr) 64px minmax(0,.92fr) 64px minmax(0,1.05fr) 64px minmax(0,1.12fr)}
+  #view-vector .stage-box{--zc:#fff;position:relative;display:flex;flex-direction:column;
+    border:3px solid rgba(245,242,231,.88);
+    border-radius:255px 15px 225px 15px/15px 225px 15px 255px;
+    background:rgba(255,255,255,.045);padding:20px 16px 18px}
+  #view-vector .stage-box.z1{--zc:#7fe3e0;transform:rotate(-.3deg)}
+  #view-vector .stage-box.z2{--zc:#ffc46b;transform:rotate(.3deg)}
+  #view-vector .stage-box.z3{--zc:#c9b8ff;transform:rotate(-.25deg)}
+  #view-vector .stage-box.z4{--zc:#ffb3c1;transform:rotate(.25deg)}
+  #view-vector .stage-head{text-align:center;padding:4px 2px 2px}
+  #view-vector .step-badge{display:inline-block;background:var(--zc);color:#173026;font-weight:900;
+    font-size:14.5px;letter-spacing:.08em;border-radius:999px;padding:2px 14px}
+  #view-vector .stage-head h2{font-family:"Noto Serif TC",serif;font-size:clamp(20px,2vw,26px);white-space:nowrap;
+    font-weight:900;line-height:1.35;color:var(--zc);margin:8px 0 0;
+    text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;
+    text-decoration-color:rgba(255,217,61,.75)}
+  #view-vector .stage-desc{font-size:15px;font-weight:700;color:rgba(245,242,231,.88);margin:8px 0 0}
+  #view-vector .main-formula{background:rgba(255,255,255,.09);border-radius:12px;
+    padding:10px 8px;margin-top:12px;text-align:center;font-size:clamp(17px,1.9vw,21px);
+    font-weight:700;color:#ffd93d;line-height:1.5}
+  #view-vector .main-formula .note{display:block;font-size:13.5px;font-weight:700;
+    color:rgba(245,242,231,.82);margin-top:4px}
+  #view-vector .branch-list{flex:1;margin-top:14px;border-top:2.5px dashed rgba(245,242,231,.45);
+    padding-top:14px;display:flex;flex-direction:column;justify-content:space-evenly}
+  #view-vector .branch-cap{font-size:13.5px;font-weight:900;letter-spacing:.1em;
+    color:rgba(245,242,231,.65);text-align:center;margin:0 0 10px}
+  #view-vector .branch{display:flex;align-items:flex-start;gap:11px;
+    background:rgba(255,255,255,.06);border:2.5px solid var(--zc);
+    border-radius:225px 14px 255px 14px/14px 255px 14px 225px;padding:10px 13px}
+  #view-vector .sub-no{flex:none;background:var(--zc);color:#173026;font-weight:900;font-size:13.5px;
+    border-radius:999px;padding:1px 10px;margin-top:3px}
+  #view-vector .sub-text{flex:1;min-width:0}
+  #view-vector .branch b{display:block;font-size:18px;font-weight:900;line-height:1.4;color:#f5f2e7}
+  #view-vector .branch .mm-desc{display:block;font-size:14.5px;color:rgba(245,242,231,.85);line-height:1.55;margin-top:2px}
+  #view-vector .branch .mm-desc .katex{font-size:1.12em}
+  #view-vector .sub-arrow{text-align:center;color:rgba(245,242,231,.4);font-size:17px;font-weight:900;line-height:1.5}
+  #view-vector .caution{border:2.5px dashed #ffd93d;border-radius:14px;padding:10px 14px;
+    color:#ffe9a8;font-size:15px;font-weight:700;line-height:1.6}
+  #view-vector .caution .cap{color:#ffd93d;font-weight:900}
+  #view-vector .main-formula .pre{display:block;font-size:15px;font-weight:700;
+    color:rgba(245,242,231,.88);margin-bottom:2px}
+  #view-vector .pentagon-fig{display:block;width:100%;max-width:262px;height:auto;margin:6px auto 2px}
+  #view-vector .pentagon-fig text{font-family:"Noto Sans TC",sans-serif;font-size:17px;font-weight:900;fill:#f5f2e7}
+  #view-vector .proj-formula{font-size:1.14em}
+  #view-vector .main-formula .katex{font-size:1.1em}
+  #view-vector .caution .katex{font-size:1.12em}
+  /* 向量箭頭（KaTeX 以 SVG 繪製）跟著公式文字顏色，確保在深綠黑板上看得見 */
+  #view-vector .katex svg{fill:currentColor;stroke:currentColor}
+  #view-vector .stage-arrow{margin-top:64px;text-align:center;padding:0 2px}
+  #view-vector .arrow-why{display:block;font-size:14.5px;font-weight:900;color:#ffd93d;line-height:1.55;transform:rotate(-2deg)}
+  #view-vector .arrow-line{display:block;font-size:42px;line-height:1.15;color:rgba(245,242,231,.55)}
+  #view-vector .soon-note{color:var(--muted);font-size:15.5px;font-weight:700;margin:16px 2px 0}
+  @media (max-width:1020px){
+    #view-vector .board{border-width:7px;padding:18px 14px 22px}
+    #view-vector .board-route{grid-template-columns:1fr}
+    #view-vector .stage-arrow{margin:10px auto 6px}
+    #view-vector .arrow-why br{display:none}
+    #view-vector .arrow-line{transform:rotate(90deg);font-size:36px}
+    #view-vector .stage-head h2{font-size:26px}
+    #view-vector .main-formula{font-size:20px}
+  }
+  @media print{
+    #view-vector .board{box-shadow:none}
+    #view-vector .dot-back{display:none}
+  }
+
+  /* 3-08 三站：定義較窄，幾何／座標較寬 */
+  #view-vector .dot-deck{max-width:1340px}
+  #view-vector .board-route{grid-template-columns:minmax(0,.82fr) 56px minmax(0,1.28fr) 56px minmax(0,1.28fr)}
+  /* 第 1 站內容較少：由上往下接著寫，下面留空，不均分拉開 */
+  #view-vector .stage-box.z1 .branch-list{justify-content:flex-start}
+  #view-vector .route-order .ro4{color:#d6336c}
+  #view-vector .addsub-fig{display:block;width:100%;max-width:330px;height:auto;margin:6px auto 2px}
+  #view-vector .addsub-fig text{font-family:Georgia,serif;font-style:italic;font-size:16px;font-weight:700;fill:#f5f2e7}
+  #view-vector .addsub-fig text.cap{font-family:"Noto Sans TC",sans-serif;font-style:normal;font-size:14px;fill:rgba(245,242,231,.8)}
+  #view-vector .sub-item{display:block;margin-top:8px}
+  #view-vector .sub-item .si-no{color:#ffd93d;font-weight:900;margin-right:6px}
+  #view-vector .key-formula{display:block;background:rgba(255,217,61,.13);border:2px dashed #ffd93d;
+    border-radius:12px;padding:8px 10px;margin-top:10px;text-align:center;color:#ffe9a8;font-weight:700}
+  #view-vector .ex-link{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;
+    margin-top:12px;background:#ffd93d;color:#173026;border:none;border-radius:12px;
+    padding:11px 16px;font:inherit;font-weight:900;font-size:16.5px;cursor:pointer;text-align:left;min-height:48px}
+  #view-vector .ex-link:hover{background:#ffe066}
+  #view-vector .ex-link:focus-visible{outline:3px solid #f5f2e7;outline-offset:2px}
+  @media (max-width:1020px){
+    #view-vector .board-route{grid-template-columns:1fr}
+  }
+  a.dot-back{display:inline-block;text-decoration:none}
+</style>
+</head>
+<body>
+
+  <!-- ================= 3-08 平面向量：目錄頁（學習地圖） ================= -->
+  <section id="view-vector" aria-label="3-08 平面向量目錄頁">
+    <div class="dot-deck">
+      <a class="dot-back" href="index.html">← 單元目錄</a>
+      <p class="edition">第 三 冊</p>
+      <h1><span class="unit">3-08</span> 平面向量</h1>
+      <p class="sub">這是本單元的學習地圖：照著 <strong>1 → 2 → 3</strong> 的順序走，先認識向量是什麼，再用圖形（幾何表示法）理解相等、加減、平行與線性組合，最後把同一套概念換成座標來計算。</p>
+      <p class="route-order">學習順序：<span class="ro1">1 向量的定義</span> → <span class="ro2">2 向量的幾何表示法</span> → <span class="ro3">3 向量的座標表示法</span></p>
+
+      <div class="board">
+        <div class="board-head"><span>▶ 從第 1 站開始，照著箭頭順序走</span><span class="bh-sub">每個大框下面，是這一站的分支重點 ↓</span></div>
+        <div class="board-route">
+
+          <article class="stage-box z1">
+            <div class="stage-head">
+              <span class="step-badge">第 1 站</span>
+              <h2>向量的定義</h2>
+              <div class="main-formula">具有大小、方向的量
+                <span class="note">大小就是長度，方向就是箭頭指的方向</span>
+              </div>
+            </div>
+            <div class="branch-list">
+              <p class="branch-cap">這一站的重點</p>
+              <div class="branch">
+                <span class="sub-no">1-1</span>
+                <span class="sub-text"><b>記法</b>
+                <span class="mm-desc">記為 \(\vecs{a}\)，或 \(\vec{AB}\)<br>（\(A\) 是起點、\(B\) 是終點）</span></span>
+              </div>
+              <div class="sub-arrow" aria-hidden="true">↓</div>
+              <div class="branch">
+                <span class="sub-no">1-2</span>
+                <span class="sub-text"><b>零向量</b>
+                <span class="mm-desc">起點與終點是同一點，記為 \(\vec{0}\)，長度為 \(0\)</span></span>
+              </div>
+            </div>
+          </article>
+
+          <div class="stage-arrow" aria-hidden="true">
+            <span class="arrow-why">先用圖形<br>理解</span>
+            <span class="arrow-line">➜</span>
+          </div>
+
+          <article class="stage-box z2">
+            <div class="stage-head">
+              <span class="step-badge">第 2 站</span>
+              <h2>向量的幾何表示法</h2>
+              <p class="stage-desc">不靠座標，先看圖形怎麼運作</p>
+            </div>
+            <div class="branch-list">
+              <p class="branch-cap">這一站的重點</p>
+              <div class="branch">
+                <span class="sub-no">2-1</span>
+                <span class="sub-text"><b>向量的相等</b>
+                <span class="mm-desc">大小相同、方向相同的兩向量相等；與起點位置無關，可以平移</span></span>
+              </div>
+              <div class="sub-arrow" aria-hidden="true">↓</div>
+              <div class="branch">
+                <span class="sub-no">2-2</span>
+                <span class="sub-text"><b>向量的加減法</b>
+                <span class="mm-desc">
+                  <svg class="addsub-fig" viewBox="0 0 320 168" role="img" aria-label="左圖：a 加 b 用平行四邊形法；右圖：a 減 b 是由 b 的終點指向 a 的終點">
+                    <defs>
+                      <marker id="as-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7fe3e0"/></marker>
+                      <marker id="as-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffc46b"/></marker>
+                      <marker id="as-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a5c"/></marker>
+                    </defs>
+                    <!-- 左：a+b 平行四邊形 -->
+                    <line x1="98" y1="102" x2="128" y2="47" stroke="rgba(245,242,231,.55)" stroke-width="2" stroke-dasharray="6 5"/>
+                    <line x1="58" y1="72" x2="128" y2="47" stroke="rgba(245,242,231,.55)" stroke-width="2" stroke-dasharray="6 5"/>
+                    <line x1="28" y1="127" x2="98" y2="102" stroke="#7fe3e0" stroke-width="3.5" marker-end="url(#as-teal)"/>
+                    <line x1="28" y1="127" x2="58" y2="72" stroke="#ffc46b" stroke-width="3.5" marker-end="url(#as-amber)"/>
+                    <line x1="28" y1="127" x2="128" y2="47" stroke="#ff8a5c" stroke-width="4" marker-end="url(#as-coral)"/>
+                    <circle cx="28" cy="127" r="3.5" fill="#f5f2e7"/>
+                    <text x="62" y="126" fill="#7fe3e0">a</text>
+                    <text x="30" y="92" fill="#ffc46b">b</text>
+                    <text x="76" y="76" fill="#ff8a5c">a+b</text>
+                    <text class="cap" x="38" y="160">加法：平行四邊形</text>
+                    <!-- 右：a-b 終點指向終點 -->
+                    <line x1="188" y1="127" x2="296" y2="92" stroke="#7fe3e0" stroke-width="3.5" marker-end="url(#as-teal)"/>
+                    <line x1="188" y1="127" x2="248" y2="62" stroke="#ffc46b" stroke-width="3.5" marker-end="url(#as-amber)"/>
+                    <line x1="248" y1="62" x2="296" y2="92" stroke="#ff8a5c" stroke-width="4" marker-end="url(#as-coral)"/>
+                    <circle cx="188" cy="127" r="3.5" fill="#f5f2e7"/>
+                    <text x="248" y="124" fill="#7fe3e0">a</text>
+                    <text x="204" y="92" fill="#ffc46b">b</text>
+                    <text x="272" y="66" fill="#ff8a5c">a−b</text>
+                    <text class="cap" x="196" y="160">減法：終點指向終點</text>
+                  </svg>
+                  \(\vecs{a}+\vec{b}\)：首尾相接（三角形法），或同起點作平行四邊形<br>
+                  \(\vecs{a}-\vec{b}=\vecs{a}+(-\vec{b})\)；同起點時，由 \(\vec{b}\) 的終點指向 \(\vecs{a}\) 的終點
+                  <span class="key-formula">拆解：\(\vec{AB}=\vec{PB}-\vec{PA}\)<br>（\(P\) 為任意一點，終點減起點）</span>
+                </span></span>
+              </div>
+              <div class="sub-arrow" aria-hidden="true">↓</div>
+              <div class="branch">
+                <span class="sub-no">2-3</span>
+                <span class="sub-text"><b>向量的平行</b>
+                <span class="mm-desc">兩非零向量 \(\vecs{a}\)、\(\vec{b}\)：<br>
+                \(\vecs{a}\parallel\vec{b}\iff\vecs{a}=k\vec{b}\)（\(k\) 為實數）<br>
+                \(k&gt;0\) 同向、\(k&lt;0\) 反向，長度變為 \(|k|\) 倍</span></span>
+              </div>
+              <div class="sub-arrow" aria-hidden="true">↓</div>
+              <div class="branch">
+                <span class="sub-no">2-4</span>
+                <span class="sub-text"><b>向量的線性組合</b>
+                <span class="mm-desc">\(\vec{OP}=x\vec{OA}+y\vec{OB}\)
+                  <span class="sub-item"><span class="si-no">(i)</span><b style="display:inline;font-size:16.5px">分點公式</b>：\(P\) 在線段 \(AB\) 上且 \(PA:PB=m:n\)，則<br>\(\vec{OP}=\dfrac{n}{m+n}\vec{OA}+\dfrac{m}{m+n}\vec{OB}\)</span>
+                  <span class="sub-item"><span class="si-no">(ii)</span><b style="display:inline;font-size:16.5px">重心</b>：\(\vec{OG}=\dfrac{1}{3}\left(\vec{OA}+\vec{OB}+\vec{OC}\right)\)</span>
+                  <span class="sub-item"><span class="si-no">(iii)</span><b style="display:inline;font-size:16.5px">三點共線</b>：\(P\)、\(A\)、\(B\) 三點共線 \(\iff x+y=1\)</span>
+                  <button class="ex-link" id="btn-to-ex12" type="button"><span>範例 12：線性組合刷出的圖形</span><span aria-hidden="true">→</span></button>
+                </span></span>
+              </div>
+            </div>
+          </article>
+
+          <div class="stage-arrow" aria-hidden="true">
+            <span class="arrow-why">同一套概念<br>換座標計算</span>
+            <span class="arrow-line">➜</span>
+          </div>
+
+          <article class="stage-box z3">
+            <div class="stage-head">
+              <span class="step-badge">第 3 站</span>
+              <h2>向量的座標表示法</h2>
+              <p class="stage-desc">把向量寫成數對，用代數算</p>
+            </div>
+            <div class="branch-list">
+              <p class="branch-cap">這一站的重點</p>
+              <div class="branch">
+                <span class="sub-no">3-1</span>
+                <span class="sub-text"><b>定義與長度</b>
+                <span class="mm-desc">\(\vecs{a}=(x,y)\)；\(A(x_1,y_1)\)、\(B(x_2,y_2)\) 時，<br>
+                \(\vec{AB}=(x_2-x_1,\;y_2-y_1)\)<br>
+                長度 \(|\vecs{a}|=\sqrt{x^2+y^2}\)，<br>
+                \(|\vec{AB}|=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}\)</span></span>
+              </div>
+              <div class="sub-arrow" aria-hidden="true">↓</div>
+              <div class="branch">
+                <span class="sub-no">3-2</span>
+                <span class="sub-text"><b>向量的相等</b>
+                <span class="mm-desc">\((x_1,y_1)=(x_2,y_2)\iff x_1=x_2\) 且 \(y_1=y_2\)</span></span>
+              </div>
+              <div class="sub-arrow" aria-hidden="true">↓</div>
+              <div class="branch">
+                <span class="sub-no">3-3</span>
+                <span class="sub-text"><b>加減法與係數積</b>
+                <span class="mm-desc">\(\vecs{a}=(x_1,y_1)\)、\(\vec{b}=(x_2,y_2)\) 時，<br>
+                \(\vecs{a}\pm\vec{b}=(x_1\pm x_2,\;y_1\pm y_2)\)<br>
+                \(k\vecs{a}=(kx_1,\;ky_1)\)</span></span>
+              </div>
+              <div class="sub-arrow" aria-hidden="true">↓</div>
+              <div class="branch">
+                <span class="sub-no">3-4</span>
+                <span class="sub-text"><b>向量的平行</b>
+                <span class="mm-desc">\(\vecs{a}\parallel\vec{b}\iff x_1y_2=x_2y_1\)（交叉相乘相等）</span></span>
+              </div>
+              <div class="sub-arrow" aria-hidden="true">↓</div>
+              <div class="branch">
+                <span class="sub-no">3-5</span>
+                <span class="sub-text"><b>向量的線性組合</b>
+                <span class="mm-desc">
+                  <span class="sub-item"><span class="si-no">(i)</span><b style="display:inline;font-size:16.5px">分點公式</b>：\(PA:PB=m:n\) 時，<br>\(P=\left(\dfrac{nx_A+mx_B}{m+n},\;\dfrac{ny_A+my_B}{m+n}\right)\)</span>
+                  <span class="sub-item"><span class="si-no">(ii)</span><b style="display:inline;font-size:16.5px">重心</b>：三點相加除以 \(3\)，<br>\(G=\left(\dfrac{x_A+x_B+x_C}{3},\;\dfrac{y_A+y_B+y_C}{3}\right)\)</span>
+                </span></span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+      <p class="soon-note">各站的內容頁製作中；第 2 站 (4) 線性組合已有範例 12 可先看。</p>
+    </div>
+  </section>
+
+<main class="wrap">
+  <!-- ================= 3-08 平面向量 ================= -->
+  <section id="view-unit" class="hidden">
+    <button class="back" id="btn-back" type="button">← 回 3-08 目錄頁</button>
+    <p class="unit-kicker">3-08 平面向量</p>
+    <h1>範例 12：線性組合刷出的圖形</h1>
+
+    <div class="panel problem">
+      <p>已知 \(A(4,1)\)、\(B(1,3)\)，\(O\) 為原點，設 \(\vec{OP}=x\vec{OA}+y\vec{OB}\)。</p>
+      <p>(1) 若 \(0\le x\le 1\)、\(0\le y\le 1\)，則 \(P\) 點所成的圖形為何？</p>
+      <p>(2) 若 \(0\le x\le 1\)、\(-1\le y\le 1\)，求 \(P\) 點所成區域的面積。</p>
+    </div>
+
+    <div class="panel">
+      <h2 id="panel-title">分三幕慢慢看：P 點怎麼來的</h2>
+
+      <div class="acts" id="acts" role="group" aria-label="選擇幕次">
+        <button type="button" data-act="1" aria-current="true"><span class="n">第一幕</span><span class="t">找 P 點</span></button>
+        <button type="button" data-act="2" aria-current="false"><span class="n">第二幕</span><span class="t">一條軌跡</span></button>
+        <button type="button" data-act="3" aria-current="false"><span class="n">第三幕</span><span class="t">刷出區域</span></button>
+      </div>
+
+      <div class="sticky-head">
+        <div class="formula-box">
+          <div class="formula" id="formula" aria-live="polite"></div>
+          <div class="formula-range" id="formula-range"></div>
+        </div>
+
+        <div class="stage">
+          <svg class="plot" id="plot" viewBox="0 0 560 386" role="img"
+               aria-label="向量圖：只有 O、A、B 三點與 OA、OB 兩個向量，P 點依線性組合的係數移動，最後刷出平行四邊形區域"></svg>
+        </div>
+        <div class="progress" aria-hidden="true"><i id="progress-bar"></i></div>
+      </div>
+
+      <p class="caption" id="caption" aria-live="polite"></p>
+
+      <!-- 三幕導覽控制 -->
+      <div id="guided-nav">
+        <div class="nav-row">
+          <button class="btn-ghost" id="btn-prev" type="button">← 上一步</button>
+          <button class="btn-primary btn-next" id="btn-next" type="button">下一步 →</button>
+        </div>
+        <p class="step-meta" id="step-meta"></p>
+        <div class="skip-row">
+          <button id="btn-skip" type="button">跳過導覽，直接自由探索</button>
+        </div>
+      </div>
+
+      <!-- 自由探索控制 -->
+      <div id="free-controls" class="hidden">
+        <label class="traj-toggle" for="traj-toggle">
+          <input type="checkbox" id="traj-toggle" aria-label="顯示軌跡" />
+          <span>
+            <span class="tt-main">顯示軌跡（<span id="traj-range-text">0 ≤ y ≤ 1</span>）</span>
+            <span class="tt-sub">沒勾：x、y 是固定值，P 只是一個點。勾了：y 在範圍內變動，才出現橘色軌跡線與刷出區域。</span>
+          </span>
+        </label>
+
+        <div class="mode-toggle" role="group" aria-label="選擇小題">
+          <button type="button" id="mode1" aria-pressed="true">(1) \(0\le y\le 1\)<span class="sub">往上刷</span></button>
+          <button type="button" id="mode2" aria-pressed="false">(2) \(-1\le y\le 1\)<span class="sub">再往下刷，面積加倍</span></button>
+        </div>
+
+        <div class="readout">
+          <div class="cell"><div class="k">目前的 <span class="var">x</span></div><div class="v" id="ro-x">0.50</div></div>
+          <div class="cell"><div class="k">目前的 <span class="var">y</span></div><div class="v" id="ro-y">0.00</div></div>
+          <div class="cell"><div class="k">已經刷出的範圍</div><div class="v" id="ro-range">只顯示 P 點</div></div>
+        </div>
+
+        <div class="controls">
+          <button class="btn-primary" id="btn-play" type="button">▶ 播放動畫</button>
+          <button class="btn-ghost" id="btn-replay" type="button">↺ 重播</button>
+          <button class="btn-ghost" id="btn-reset" type="button">回到起點</button>
+        </div>
+
+        <div class="slider-row slider-x">
+          <div class="slider-head"><span id="x-label-text">拉 <span class="var">x</span>：P 沿 OA 方向移動</span><label class="ghost-toggle" for="ghost-toggle"><input type="checkbox" id="ghost-toggle" aria-label="顯示 x 移動軌跡殘影" /><span><span class="var">x</span> 移動軌跡（殘影）</span></label><span class="slider-val xv" id="x-val">x = 0.50</span></div>
+          <input type="range" id="x-slider" min="0" max="1" step="0.01" value="0.5" aria-label="x 值滑桿，移動 P 點" />
+          <div class="ticks"><span>x = 0</span><span>0.5</span><span>x = 1</span></div>
+        </div>
+        <div class="slider-row slider-y">
+          <label for="y-slider"><span id="y-label-text">拉 <span class="var">y</span>：P 沿 OB 方向移動</span><span class="slider-val yv" id="y-val">y = 0.00</span></label>
+          <input type="range" id="y-slider" min="0" max="1" step="0.01" value="0" aria-label="y 值滑桿，移動 P 點" />
+          <div class="ticks"><span id="tick-min">y = 0</span><span id="tick-mid">0.5</span><span id="tick-max">y = 1</span></div>
+          <p class="step-meta" id="slider-hint" style="text-align:left;margin-top:6px">x、y 都是固定值，P 只是一個點；勾選「顯示軌跡」後，才會出現橘色軌跡線。</p>
+        </div>
+
+        <div class="skip-row">
+          <button id="btn-to-guided" type="button">← 回到三幕導覽</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>三幕在看什麼</h2>
+      <ol class="steps">
+        <li>
+          <span class="t">找 P 點：先固定 \(y=0\)</span>
+          <p>\(\vec{OP}=x\vec{OA}+0\vec{OB}\)。\(x=0\) 時 \(P\) 就是 \(O\)，\(x=\tfrac12\) 時 \(P\) 在 \(OA\) 的中點，\(x=1\) 時 \(P\) 到 \(A\)。\(x\) 是「沿著 \(OA\) 走多遠」。</p>
+        </li>
+        <li>
+          <span class="t">一條軌跡：再固定 \(x=1\)，讓 \(y\) 變</span>
+          <p>\(\vec{OP}=1\vec{OA}+y\vec{OB}\)。\(y\) 從 0 到 1，\(P\) 從 \(A\) 走到 \(A+B\)，留下的線段就是 \(P\) 點的軌跡，與 \(OB\) 平行。</p>
+        </li>
+        <li>
+          <span class="t">刷出區域：\(x\) 每取一個值，就有一條軌跡</span>
+          <p>\(x=\tfrac12\)、\(x=\tfrac13\)、\(x=0\) 各有一條軌跡。\(x\) 取遍 0 到 1 的所有值，無限多條軌跡排滿，連成以 \(O\)、\(A\)、\(A+B\)、\(B\) 為頂點的平行四邊形。</p>
+        </li>
+      </ol>
+    </div>
+
+    <div class="panel">
+      <details class="solution" id="solution">
+        <summary>解答 <span class="chev">▾</span></summary>
+        <div class="solution-body">
+          <p>(1) 固定 \(x\) 時，\(y\) 從 0 到 1，\(P\) 點的軌跡是一條與 \(\vec{OB}\) 平行的線段；\(x\) 從 0 到 1，這些線段排滿的區域是以 \(O\)、\(A\)、\(A+B\)、\(B\) 為頂點的平行四邊形（含內部）。</p>
+          <p>(2) \(y\) 從 \(-1\) 到 1，掃出的區域是以 \(-B\)、\(A-B\)、\(A+B\)、\(B\) 為頂點的平行四邊形，高度是第 (1) 小題的 2 倍。第 (1) 小題平行四邊形的面積為 \(\left|\det\begin{pmatrix}4&amp;1\\1&amp;3\end{pmatrix}\right|=|4\times3-1\times1|=11\)，所以所求面積為 \(2\times11=22\)。</p>
+          <p class="answer">答：(1) 以 \(O\)、\(A\)、\(A+B\)、\(B\) 為頂點的平行四邊形　(2) 面積為 22</p>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  /* 向量符號：初版 \overrightarrow 長箭頭，3-08、3-09 與範例 12 全站統一。
+     \vec（雙字母與高字母）與 \vecs（a、c 等矮字母）皆展開為 \overrightarrow。 */
+  var VEC_MACROS = {"\\vec":"\\overrightarrow{#1}","\\vecs":"\\overrightarrow{#1}"};
+
+  /* ---------- 3-08 目錄頁 ⇄ 範例 12 ---------- */
+  var viewVector = document.getElementById("view-vector");
+  var viewUnit = document.getElementById("view-unit");
+  function showVector(){
+    viewUnit.classList.add("hidden");
+    viewVector.classList.remove("hidden");
+    window.scrollTo(0,0);
+    if (location.hash !== "#3-08") history.replaceState(null,"","#3-08");
+  }
+  function showUnit(){
+    viewVector.classList.add("hidden");
+    viewUnit.classList.remove("hidden");
+    window.scrollTo(0,0);
+    if (location.hash !== "#3-08-ex12") history.replaceState(null,"","#3-08-ex12");
+  }
+  document.getElementById("btn-to-ex12").addEventListener("click", showUnit);
+  document.getElementById("btn-back").addEventListener("click", showVector);
+  if (location.hash === "#3-08-ex12") showUnit();
+
+  /* ---------- 幾何：只用係數 (x, y) 定位 P，不畫座標軸 ---------- */
+  var A = {x:4,y:1}, B = {x:1,y:3};        // OA、OB 的方向（題目給的向量）
+  var U = 72, OX = 92, OY = 318;           // 每單位 72px，O 點位置
+  function pos(cx, cy){                    // P = x·OA + y·OB 的畫面位置
+    return { x: OX + U*(cx*A.x + cy*B.x), y: OY - U*(cx*A.y + cy*B.y) };
+  }
+  function pts(list){
+    return list.map(function(c){ var p = pos(c[0], c[1]); return p.x.toFixed(1)+","+p.y.toFixed(1); }).join(" ");
+  }
+
+  /* ---------- 建立 SVG ---------- */
+  var svg = document.getElementById("plot");
+  var NS = "http://www.w3.org/2000/svg";
+  function el(name, attrs, parent){
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    (parent || svg).appendChild(e);
+    return e;
+  }
+  function textAt(cx, cy, dx, dy, str, cls, anchor, parent){
+    var p = pos(cx, cy);
+    var t = el("text", {x:p.x+dx, y:p.y+dy, "class":cls, "text-anchor":anchor||"middle"}, parent);
+    t.textContent = str;
+    return t;
+  }
+  var defs = el("defs", {});
+  [["arrow-a","var(--teal)"],["arrow-b","var(--amber)"],["arrow-coral","var(--coral)"]].forEach(function(m){
+    var mk = el("marker", {id:m[0], viewBox:"0 0 10 10", refX:8.5, refY:5,
+      markerWidth:6.5, markerHeight:6.5, orient:"auto-start-reverse"}, defs);
+    el("path", {d:"M0,0 L10,5 L0,10 z", fill:m[1]}, mk);
+  });
+
+  var fillLower = el("polygon",{points:"","class":"fill-lower"});
+  var fillUpper = el("polygon",{points:"","class":"fill-upper"});
+  var manyGroup = el("g",{});
+  var manyLines = [];
+  for (var i=0;i<=8;i++){
+    var mp1 = pos(i/8,0), mp2 = pos(i/8,1);
+    manyLines.push(el("line",{x1:mp1.x,y1:mp1.y,x2:mp2.x,y2:mp2.y,"class":"many-line"},manyGroup));
+  }
+  var edgeUpper = el("polygon",{points:pts([[0,0],[1,0],[1,1],[0,1]]),"class":"edge"});
+  var edgeLower = el("polygon",{points:pts([[0,0],[1,0],[1,-1],[0,-1]]),"class":"edge"});
+
+  // 軌跡線段：固定 x，y 從 0 走到 progress
+  var trailEls = {};
+  [["t1",1],["half",0.5],["third",1/3],["zero",0]].forEach(function(t){
+    trailEls[t[0]] = { cx:t[1], line: el("line",{x1:0,y1:0,x2:0,y2:0,"class":"trail"}) };
+  });
+  var constructLine = el("line",{x1:0,y1:0,x2:0,y2:0,"class":"construct"});
+  var constructDot  = el("circle",{r:5,"class":"construct-dot"});
+
+  var oaHi = el("line",{x1:pos(0,0).x,y1:pos(0,0).y,x2:pos(1,0).x,y2:pos(1,0).y,"class":"oa-hi"});
+
+  function vecLine(cx, cy, cls, marker){
+    var p = pos(cx,cy), o = pos(0,0);
+    var dx = p.x-o.x, dy = p.y-o.y, len = Math.hypot(dx,dy), s = (len-13)/len;
+    return el("line",{x1:o.x,y1:o.y,x2:o.x+dx*s,y2:o.y+dy*s,"class":cls,"marker-end":marker});
+  }
+  var vecOA = vecLine(1,0,"vec-a","url(#arrow-a)");
+  var vecOB = vecLine(0,1,"vec-b","url(#arrow-b)");
+
+  var wiper = el("line",{x1:0,y1:0,x2:0,y2:0,"class":"wiper"});
+  var wiperEnd1 = el("circle",{r:5.5,"class":"pt"});
+  var wiperEnd2 = el("circle",{r:5.5,"class":"pt"});
+  var opArrow = el("line",{x1:pos(0,0).x,y1:pos(0,0).y,x2:pos(0,0).x,y2:pos(0,0).y,
+    "class":"op-arrow","marker-end":"url(#arrow-coral)"});
+  // 自由探索：目前 x 的軌跡線段、x·OA 與 y·OB 的落點
+  var trajLine = el("line",{x1:0,y1:0,x2:0,y2:0,"class":"trail"});
+  var trajEnd1 = el("circle",{r:5.5,"class":"pt"});
+  var trajEnd2 = el("circle",{r:5.5,"class":"pt"});
+  var qxDot = el("circle",{r:6,"class":"qx-dot"});
+  var qyDot = el("circle",{r:6,"class":"qy-dot"});
+
+  // OA 上的等分點（第一幕最後一步）
+  var oaDots = el("g",{});
+  [0,0.25,0.5,0.75,1].forEach(function(cx){
+    var p = pos(cx,0);
+    el("circle",{cx:p.x,cy:p.y,r:5,"class":"oa-dot"},oaDots);
+  });
+  var midP = pos(0.5,0);
+  var midMark = el("circle",{cx:midP.x,cy:midP.y,r:11,"class":"mid-mark"});
+
+  // 頂點標示（只有點名，沒有座標數字）
+  function vertex(cx, cy, label, dx, dy, anchor){
+    var g = el("g",{});
+    var p = pos(cx,cy);
+    el("circle",{cx:p.x,cy:p.y,r:5.5,"class":"pt"},g);
+    textAt(cx,cy,dx,dy,label,"pt-label",anchor,g);
+    return g;
+  }
+  vertex(0,0,"O",-16,24,"end");
+  vertex(1,0,"A",16,30,"start");
+  vertex(0,1,"B",-18,-4,"end");
+  var abGroup = vertex(1,1,"A+B",18,-2,"start");
+  var lowerVerts = el("g",{});
+  (function(){
+    var p1 = pos(0,-1), p2 = pos(1,-1);
+    el("circle",{cx:p1.x,cy:p1.y,r:5.5,"class":"pt"},lowerVerts);
+    textAt(0,-1,16,8,"−B","pt-label","start",lowerVerts);
+    el("circle",{cx:p2.x,cy:p2.y,r:5.5,"class":"pt"},lowerVerts);
+    textAt(1,-1,10,30,"A−B","pt-label","start",lowerVerts);
+  })();
+
+  // x 移動殘影：拉 x 時 P 經過的位置（在 P 點下方、其他圖形上方）
+  var ghostGroup = el("g",{});
+  ghostGroup.style.display = "none";
+
+  var pHalo = el("circle",{r:17,"class":"p-halo"});
+  var pDot  = el("circle",{r:8.5,"class":"pt-p"});
+  var pText = el("text",{"class":"p-label","text-anchor":"middle"});
+  pText.textContent = "P";
+  var pNote = el("text",{"class":"p-note","text-anchor":"start"});
+
+  function setP(cx, cy, note, noteOff, opOpacity){
+    var p = pos(cx,cy), o = pos(0,0);
+    pHalo.setAttribute("cx",p.x); pHalo.setAttribute("cy",p.y);
+    pDot.setAttribute("cx",p.x);  pDot.setAttribute("cy",p.y);
+    pText.setAttribute("x",p.x);  pText.setAttribute("y",p.y-20);
+    pNote.textContent = note || "";
+    if (note){
+      var off = noteOff || [18,6];
+      pNote.setAttribute("x",p.x+off[0]); pNote.setAttribute("y",p.y+off[1]);
+    }
+    var dx = p.x-o.x, dy = p.y-o.y, len = Math.hypot(dx,dy);
+    if (len > 26 && opOpacity > 0.01){
+      var s = (len-16)/len;
+      opArrow.setAttribute("x2",o.x+dx*s); opArrow.setAttribute("y2",o.y+dy*s);
+      opArrow.style.opacity = opOpacity;
+      opArrow.style.display = "";
+    } else {
+      opArrow.style.display = "none";
+    }
+  }
+
+  /* ---------- 公式顯示 ---------- */
+  var formulaEl = document.getElementById("formula");
+  var formulaRange = document.getElementById("formula-range");
+  function showFormula(cxTex, cyTex, cxPlain, cyPlain, range){
+    var neg = cyTex.charAt(0) === "-";
+    var sign = neg ? "-" : "+";
+    var cyT = neg ? cyTex.slice(1) : cyTex;
+    var cyP = cyPlain.charAt(0) === "-" ? cyPlain.slice(1) : cyPlain;
+    if (window.katex){
+      var tex = "{\\color{#e86a3c}\\vec{OP}}=" +
+                "{\\color{#14919b}" + cxTex + "\\vec{OA}}" + sign +
+                "{\\color{#c47f06}" + cyT + "\\vec{OB}}";
+      katex.render(tex, formulaEl, {throwOnError:false, trust:true, strict:false, macros:VEC_MACROS});
+    } else {
+      formulaEl.textContent = "OP = " + cxPlain + " OA " + sign + " " + cyP + " OB";
+    }
+    formulaRange.textContent = range || "";
+  }
+
+  /* ---------- 三幕導覽 ---------- */
+  var caption = document.getElementById("caption");
+  var progressBar = document.getElementById("progress-bar");
+  var btnPrev = document.getElementById("btn-prev");
+  var btnNext = document.getElementById("btn-next");
+  var stepMeta = document.getElementById("step-meta");
+  var actBtns = Array.prototype.slice.call(document.querySelectorAll("#acts button"));
+
+  // scene 欄位：px,py = P 的係數；trails = [畫到 y 多少, 不透明度]
+  var BASE = { px:0, py:0, fill:0, many:0, boundary:0, obOp:0.35, abOp:0,
+               oaHi:0, oaDots:0, mid:0, construct:0, opOp:0.85,
+               t1:[0,0], half:[0,0], third:[0,0], zero:[0,0] };
+  var STEPS = [
+    /* 第一幕：找 P 點（y=0） */
+    { act:1, cx:"0", cy:"0", cxP:"0", cyP:"0", range:"y 固定為 0，先只動 x",
+      note:"= O", noteOff:[20,8],
+      caption:'先固定 <span class="hl-amber">y = 0</span>。兩個係數都是 0，<span class="hl">P 點就在原點 O</span>。',
+      scene:{ px:0, py:0 } },
+    { act:1, cx:"\\tfrac12", cy:"0", cxP:"1/2", cyP:"0", range:"y 固定為 0，先只動 x",
+      note:"= OA 的中點", noteOff:[16,30],
+      caption:'<span class="hl-teal">x = 1/2</span> 表示沿著 OA 走一半，<span class="hl">P 點落在 OA 的中點</span>。',
+      scene:{ px:0.5, py:0, mid:1 } },
+    { act:1, cx:"1", cy:"0", cxP:"1", cyP:"0", range:"y 固定為 0，先只動 x",
+      note:"= A", noteOff:[20,-16],
+      caption:'<span class="hl-teal">x = 1</span> 表示沿著 OA 走完整條，<span class="hl">P 點到達 A</span>。',
+      scene:{ px:1, py:0, mid:1 } },
+    { act:1, cx:"x", cy:"0", cxP:"x", cyP:"0", range:"0 ≤ x ≤ 1，y = 0",
+      note:"", caption:'x 取 0 到 1 之間的任一值，P 點都落在線段 OA 上。所有 P 點連起來，就是<span class="hl">整條線段 OA</span>。',
+      scene:{ px:0.75, py:0, oaHi:1, oaDots:1, mid:1 } },
+    /* 第二幕：一條軌跡（x=1） */
+    { act:2, cx:"1", cy:"0", cxP:"1", cyP:"0", range:"x 固定為 1，換 y 來動",
+      note:"= A", noteOff:[20,-16],
+      caption:'現在換<span class="hl-teal">固定 x = 1</span>，讓 y 慢慢變大。y 還是 0 時，<span class="hl">P 點先站在 A</span>。',
+      scene:{ px:1, py:0, obOp:1 } },
+    { act:2, cx:"1", cy:"\\tfrac12", cxP:"1", cyP:"1/2", range:"x 固定為 1，換 y 來動",
+      note:"",
+      caption:'<span class="hl-amber">y = 1/2</span>：從 A 出發，再往 OB 的方向走一半，<span class="hl">P 點就到這裡</span>。',
+      scene:{ px:1, py:0.5, obOp:1, construct:1, t1:[0.5,1] } },
+    { act:2, cx:"1", cy:"1", cxP:"1", cyP:"1", range:"x 固定為 1，換 y 來動",
+      note:"= A+B", noteOff:[16,34],
+      caption:'<span class="hl-amber">y = 1</span>：往 OB 的方向走完整條，<span class="hl">P 點到達 A+B</span>。',
+      scene:{ px:1, py:1, obOp:1, abOp:1, construct:1, t1:[1,1] } },
+    { act:2, cx:"1", cy:"y", cxP:"1", cyP:"y", range:"x = 1，0 ≤ y ≤ 1",
+      note:"",
+      caption:'y 取 0 到 1 的任一值，P 點都在這條紅色線段上。這條線段叫做 <span class="hl">P 點的軌跡</span>，它與 OB 平行。',
+      scene:{ px:1, py:0.55, obOp:1, abOp:1, construct:1, t1:[1,1] } },
+    /* 第三幕：刷出區域 */
+    { act:3, cx:"\\tfrac12", cy:"y", cxP:"1/2", cyP:"y", range:"x = 1/2，0 ≤ y ≤ 1",
+      note:"",
+      caption:'換 <span class="hl-teal">x = 1/2</span>：從 OA 的中點出發，y 從 0 到 1，又刷出一條<span class="hl">與 OB 平行的軌跡</span>。',
+      scene:{ px:0.5, py:0.5, obOp:1, abOp:1, construct:1, mid:1, t1:[1,0.4], half:[1,1] } },
+    { act:3, cx:"\\tfrac13", cy:"y", cxP:"1/3", cyP:"y", range:"x = 1/3，0 ≤ y ≤ 1",
+      note:"",
+      caption:'再換 <span class="hl-teal">x = 1/3</span>，又一條軌跡。<span class="hl">x 每取一個值，就有一條軌跡</span>。',
+      scene:{ px:1/3, py:0.5, obOp:1, abOp:1, construct:1, t1:[1,0.32], half:[1,0.45], third:[1,1] } },
+    { act:3, cx:"0", cy:"y", cxP:"0", cyP:"y", range:"x = 0，0 ≤ y ≤ 1",
+      note:"",
+      caption:'<span class="hl-teal">x = 0</span> 時，軌跡就是 OB 本身。從 x = 0 到 x = 1，軌跡<span class="hl">一條一條排過去</span>。',
+      scene:{ px:0, py:0.5, obOp:1, abOp:1, t1:[1,0.32], half:[1,0.4], third:[1,0.45], zero:[1,1] } },
+    { act:3, cx:"x", cy:"y", cxP:"x", cyP:"y", range:"0 ≤ x ≤ 1，0 ≤ y ≤ 1",
+      note:"",
+      caption:'x 取遍 0 到 1 的<span class="hl">所有值</span>，無限多條軌跡排滿，連成一片區域——像雨刷一樣刷過去。',
+      scene:{ px:0.5, py:0.5, obOp:1, abOp:1, fill:1, many:1, opOp:0.45,
+              t1:[1,0.25], half:[1,0.25], third:[1,0.25], zero:[1,0.25] } },
+    { act:3, cx:"x", cy:"y", cxP:"x", cyP:"y", range:"0 ≤ x ≤ 1，0 ≤ y ≤ 1",
+      note:"",
+      caption:'結論：P 點所成的圖形，是以 <span class="hl">O、A、A+B、B</span> 為頂點的平行四邊形（含內部）。',
+      scene:{ px:0.5, py:0.5, obOp:1, abOp:1, fill:1, boundary:1, opOp:0.45 } }
+  ];
+  var ACT_FIRST = {1:0, 2:4, 3:8};
+  var ACT_NAME = {1:"第一幕 · 找 P 點", 2:"第二幕 · 一條軌跡", 3:"第三幕 · 刷出區域"};
+
+  function targetScene(step){
+    var s = {}, k;
+    for (k in BASE) s[k] = Array.isArray(BASE[k]) ? BASE[k].slice() : BASE[k];
+    for (k in step.scene) s[k] = Array.isArray(step.scene[k]) ? step.scene[k].slice() : step.scene[k];
+    return s;
+  }
+  function cloneScene(s){
+    var c = {}, k;
+    for (k in s) c[k] = Array.isArray(s[k]) ? s[k].slice() : s[k];
+    return c;
+  }
+  function lerpScene(a, b, t){
+    var s = {}, k;
+    for (k in b){
+      if (Array.isArray(b[k])) s[k] = [a[k][0]+(b[k][0]-a[k][0])*t, a[k][1]+(b[k][1]-a[k][1])*t];
+      else s[k] = a[k] + (b[k]-a[k])*t;
+    }
+    return s;
+  }
+
+  var curScene = targetScene(STEPS[0]);
+  var curNote = STEPS[0].note, curNoteOff = STEPS[0].noteOff;
+  var guidedStep = 0;
+  var sceneRaf = null;
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function renderGuided(s){
+    svg.setAttribute("viewBox","0 0 560 386");
+    fillUpper.setAttribute("points", pts([[0,0],[1,0],[1,1],[0,1]]));
+    fillUpper.style.opacity = s.fill;
+    fillLower.style.display = "none";
+    manyGroup.style.opacity = s.many * 0.45;
+    manyGroup.style.display = s.many > 0.01 ? "" : "none";
+    edgeUpper.setAttribute("class", s.boundary > 0.5 ? "boundary" : "edge");
+    edgeUpper.style.opacity = s.boundary;
+    edgeUpper.style.display = s.boundary > 0.01 ? "" : "none";
+    edgeLower.style.display = "none";
+    ["t1","half","third","zero"].forEach(function(key){
+      var tr = trailEls[key], prog = s[key][0], op = s[key][1];
+      var p1 = pos(tr.cx, 0), p2 = pos(tr.cx, prog);
+      tr.line.setAttribute("x1",p1.x); tr.line.setAttribute("y1",p1.y);
+      tr.line.setAttribute("x2",p2.x); tr.line.setAttribute("y2",p2.y);
+      tr.line.style.opacity = op;
+      tr.line.style.display = (prog > 0.005 && op > 0.01) ? "" : "none";
+    });
+    var cp = pos(0, s.py), pp = pos(s.px, s.py);
+    constructLine.setAttribute("x1",cp.x); constructLine.setAttribute("y1",cp.y);
+    constructLine.setAttribute("x2",pp.x); constructLine.setAttribute("y2",pp.y);
+    constructLine.style.opacity = s.construct;
+    constructLine.style.display = s.construct > 0.01 ? "" : "none";
+    constructDot.setAttribute("cx",cp.x); constructDot.setAttribute("cy",cp.y);
+    constructDot.style.opacity = s.construct;
+    constructDot.style.display = s.construct > 0.01 ? "" : "none";
+    oaHi.style.opacity = s.oaHi * 0.28;
+    oaHi.style.display = s.oaHi > 0.01 ? "" : "none";
+    oaDots.style.opacity = s.oaDots;
+    oaDots.style.display = s.oaDots > 0.01 ? "" : "none";
+    midMark.style.opacity = s.mid;
+    midMark.style.display = s.mid > 0.01 ? "" : "none";
+    vecOB.style.opacity = s.obOp;
+    abGroup.style.opacity = s.abOp;
+    abGroup.style.display = "";
+    lowerVerts.style.display = "none";
+    wiper.style.display = "none";
+    wiperEnd1.style.display = wiperEnd2.style.display = "none";
+    trajLine.style.display = "none";
+    trajEnd1.style.display = trajEnd2.style.display = "none";
+    qxDot.style.display = qyDot.style.display = "none";
+    ghostGroup.style.display = "none";
+    setP(s.px, s.py, curNote, curNoteOff, s.opOp);
+  }
+
+  function gotoStep(idx, instant){
+    guidedStep = Math.max(0, Math.min(STEPS.length-1, idx));
+    var step = STEPS[guidedStep];
+    curNote = step.note; curNoteOff = step.noteOff;
+    showFormula(step.cx, step.cy, step.cxP, step.cyP, step.range);
+    caption.innerHTML = step.caption;
+    actBtns.forEach(function(b){
+      b.setAttribute("aria-current", Number(b.dataset.act) === step.act ? "true" : "false");
+    });
+    btnPrev.disabled = guidedStep === 0;
+    btnNext.textContent = guidedStep === STEPS.length-1 ? "下一步：自由探索 →" : "下一步 →";
+    stepMeta.textContent = ACT_NAME[step.act] + "　·　第 " + (guidedStep+1) + " / " + STEPS.length + " 步";
+    progressBar.style.width = ((guidedStep+1)/STEPS.length*100) + "%";
+
+    var from = cloneScene(curScene), to = targetScene(step);
+    if (sceneRaf) cancelAnimationFrame(sceneRaf);
+    if (instant || reduceMotion){
+      curScene = to; renderGuided(curScene); return;
+    }
+    var start = performance.now(), dur = 800;
+    function frame(now){
+      var t = Math.min(1, (now-start)/dur);
+      var e = t < 0.5 ? 2*t*t : 1 - Math.pow(-2*t+2,2)/2;
+      curScene = lerpScene(from, to, e);
+      renderGuided(curScene);
+      if (t < 1) sceneRaf = requestAnimationFrame(frame);
+    }
+    sceneRaf = requestAnimationFrame(frame);
+  }
+
+  btnNext.addEventListener("click", function(){
+    if (guidedStep === STEPS.length-1) enterFree();
+    else gotoStep(guidedStep+1);
+  });
+  btnPrev.addEventListener("click", function(){ gotoStep(guidedStep-1); });
+  actBtns.forEach(function(b){
+    b.addEventListener("click", function(){ gotoStep(ACT_FIRST[Number(b.dataset.act)]); });
+  });
+  document.getElementById("btn-skip").addEventListener("click", enterFree);
+
+  /* ---------- 自由探索 ---------- */
+  var panelTitle = document.getElementById("panel-title");
+  var actsEl = document.getElementById("acts");
+  var guidedNav = document.getElementById("guided-nav");
+  var freeControls = document.getElementById("free-controls");
+  var xSlider = document.getElementById("x-slider");
+  var ySlider = document.getElementById("y-slider");
+  var xVal = document.getElementById("x-val");
+  var yVal = document.getElementById("y-val");
+  var btnPlay = document.getElementById("btn-play");
+  var roX = document.getElementById("ro-x");
+  var roY = document.getElementById("ro-y");
+  var roRange = document.getElementById("ro-range");
+  var mode1Btn = document.getElementById("mode1");
+  var mode2Btn = document.getElementById("mode2");
+  var trajToggle = document.getElementById("traj-toggle");
+  var ghostToggle = document.getElementById("ghost-toggle");
+
+  var freeMode = 1;
+  var showTraj = false;   // 預設不勾：x、y 固定值只有 P 點；勾了才顯示軌跡與刷區
+  var showGhost = false;  // 預設不勾：勾了，拉 x 時 P 經過的位置留下殘影
+  var ghostPts = [];      // 殘影位置（係數座標），依經過順序
+
+  function drawGhost(){
+    while (ghostGroup.firstChild) ghostGroup.removeChild(ghostGroup.firstChild);
+    ghostGroup.style.display = (showGhost && ghostPts.length) ? "" : "none";
+    if (!showGhost) return;
+    var n = ghostPts.length;
+    for (var i=0;i<n;i++){
+      var p = pos(ghostPts[i][0], ghostPts[i][1]);
+      if (i > 0){
+        var q = pos(ghostPts[i-1][0], ghostPts[i-1][1]);
+        // 相鄰殘影夠近才連成淡色痕跡；跳開（例如換了 y）不連線
+        if (Math.hypot(p.x-q.x, p.y-q.y) < 42){
+          el("line",{x1:q.x,y1:q.y,x2:p.x,y2:p.y,"class":"ghost-line"},ghostGroup);
+        }
+      }
+      var dot = el("circle",{cx:p.x,cy:p.y,r:5,"class":"ghost-dot"},ghostGroup);
+      dot.style.opacity = (0.22 + 0.43 * (n === 1 ? 1 : i/(n-1))).toFixed(2);
+    }
+  }
+  function recordGhost(){
+    if (!showGhost) return;
+    var last = ghostPts[ghostPts.length-1];
+    if (last){
+      var p = pos(free.px, free.py), q = pos(last[0], last[1]);
+      if (Math.hypot(p.x-q.x, p.y-q.y) < 7) return;   // 太近不重複留點
+    }
+    ghostPts.push([free.px, free.py]);
+    if (ghostPts.length > 240) ghostPts.shift();
+    drawGhost();
+  }
+  function clearGhost(){
+    ghostPts = [];
+    drawGhost();
+  }
+  var free = { px:0.5, py:0, top:0, bottom:0, phase:"idle" };
+  var lastFormulaAt = 0;
+
+  function fmt(n){ return (Math.round(n*100)/100).toFixed(2).replace(/^-0\.00$/,"0.00"); }
+  function numTex(n){
+    var s = fmt(n);
+    return s.replace(/\.?0+$/,"") || "0";
+  }
+
+  function yRange(){ return freeMode===2 ? [-1,1] : [0,1]; }
+  function brushedText(){
+    var hasUp = free.top > 0.005, hasDown = free.bottom < -0.005;
+    if (!hasUp && !hasDown) return "還沒開始刷";
+    if (hasUp && hasDown) return fmt(free.bottom) + " ≤ y ≤ " + fmt(free.top);
+    if (hasUp) return "0 ≤ y ≤ " + fmt(free.top);
+    return fmt(free.bottom) + " ≤ y ≤ 0";
+  }
+
+  function renderFree(forceFormula){
+    svg.setAttribute("viewBox", freeMode===2 ? "0 0 560 630" : "0 0 560 386");
+    fillUpper.setAttribute("points", pts([[0,0],[1,0],[1,free.top],[0,free.top]]));
+    fillUpper.style.opacity = (showTraj && free.top > 0.005) ? 1 : 0;
+    fillLower.setAttribute("points", pts([[0,0],[1,0],[1,free.bottom],[0,free.bottom]]));
+    fillLower.style.display = "";
+    fillLower.style.opacity = (showTraj && free.bottom < -0.005) ? 1 : 0;
+    manyGroup.style.display = "none";
+    edgeUpper.setAttribute("class","edge");
+    edgeUpper.style.opacity = 0.75;
+    edgeUpper.style.display = showTraj ? "" : "none";
+    edgeLower.style.display = (showTraj && freeMode===2) ? "" : "none";
+    ["t1","half","third","zero"].forEach(function(k){ trailEls[k].line.style.display = "none"; });
+    constructLine.style.display = "none";
+    constructDot.style.display = "none";
+    oaHi.style.display = "none";
+    oaDots.style.display = "none";
+    midMark.style.display = "none";
+    vecOB.style.opacity = 1;
+    abGroup.style.opacity = showTraj ? 1 : 0;
+    abGroup.style.display = showTraj ? "" : "none";
+    lowerVerts.style.display = (showTraj && freeMode===2) ? "" : "none";
+
+    var manual = (free.phase === "manual" || free.phase === "idle");
+    if (manual && !showTraj){
+      // 沒勾顯示軌跡：x、y 是固定值，畫面只有 P 點（OA、OB 是參照向量）
+      trajLine.style.display = "none";
+      trajEnd1.style.display = trajEnd2.style.display = "none";
+      wiper.style.display = "none";
+      wiperEnd1.style.display = wiperEnd2.style.display = "none";
+      qxDot.style.display = qyDot.style.display = "none";
+    } else if (manual){
+      // 目前 x 的軌跡：固定 x，y 走遍整個範圍（與 OB 平行）
+      var yr = yRange();
+      var t1 = pos(free.px, yr[0]), t2 = pos(free.px, yr[1]);
+      trajLine.setAttribute("x1",t1.x); trajLine.setAttribute("y1",t1.y);
+      trajLine.setAttribute("x2",t2.x); trajLine.setAttribute("y2",t2.y);
+      trajLine.style.display = "";
+      trajEnd1.setAttribute("cx",t1.x); trajEnd1.setAttribute("cy",t1.y);
+      trajEnd2.setAttribute("cx",t2.x); trajEnd2.setAttribute("cy",t2.y);
+      trajEnd1.style.display = trajEnd2.style.display = "";
+      // 目前 y 的高度線（雨刷刷到的位置）
+      var s1 = pos(0,free.py), s2 = pos(1,free.py);
+      wiper.setAttribute("x1",s1.x); wiper.setAttribute("y1",s1.y);
+      wiper.setAttribute("x2",s2.x); wiper.setAttribute("y2",s2.y);
+      wiper.style.strokeWidth = "3";
+      wiper.style.opacity = Math.abs(free.py) < 0.005 ? 0 : 0.45;
+      wiper.style.display = "";
+      wiperEnd1.style.display = wiperEnd2.style.display = "none";
+      // x·OA、y·OB 的落點
+      var qx = pos(free.px,0), qy = pos(0,free.py);
+      qxDot.setAttribute("cx",qx.x); qxDot.setAttribute("cy",qx.y);
+      qyDot.setAttribute("cx",qy.x); qyDot.setAttribute("cy",qy.y);
+      qxDot.style.display = qyDot.style.display = "";
+    } else {
+      trajLine.style.display = "none";
+      trajEnd1.style.display = trajEnd2.style.display = "none";
+      qxDot.style.display = qyDot.style.display = "none";
+      wiper.style.strokeWidth = "5";
+      wiper.style.opacity = 1;
+      if (free.phase === "x"){
+        var o = pos(0,0), pxp = pos(free.px,0);
+        wiper.setAttribute("x1",o.x); wiper.setAttribute("y1",o.y);
+        wiper.setAttribute("x2",pxp.x); wiper.setAttribute("y2",pxp.y);
+        wiper.style.display = "";
+        wiperEnd1.style.display = wiperEnd2.style.display = "none";
+      } else {
+        var w1 = pos(0,free.py), w2 = pos(1,free.py);
+        wiper.setAttribute("x1",w1.x); wiper.setAttribute("y1",w1.y);
+        wiper.setAttribute("x2",w2.x); wiper.setAttribute("y2",w2.y);
+        wiper.style.display = "";
+        wiperEnd1.setAttribute("cx",w1.x); wiperEnd1.setAttribute("cy",w1.y);
+        wiperEnd2.setAttribute("cx",w2.x); wiperEnd2.setAttribute("cy",w2.y);
+        wiperEnd1.style.display = wiperEnd2.style.display = "";
+      }
+    }
+    if (!showTraj){
+      trajLine.style.display = "none";
+      trajEnd1.style.display = trajEnd2.style.display = "none";
+      wiper.style.display = "none";
+      wiperEnd1.style.display = wiperEnd2.style.display = "none";
+      qxDot.style.display = qyDot.style.display = "none";
+    }
+    ghostGroup.style.display = (showGhost && ghostPts.length) ? "" : "none";
+    setP(free.px, free.py, "", null, 0.55);
+
+    xSlider.value = String(free.px);
+    ySlider.value = String(free.py);
+    xVal.textContent = "x = " + fmt(free.px);
+    yVal.textContent = "y = " + fmt(free.py);
+    roX.textContent = fmt(free.px);
+    roY.textContent = fmt(free.py);
+    roRange.textContent = showTraj ? brushedText() : "只顯示 P 點";
+    var now = performance.now();
+    if (forceFormula || now - lastFormulaAt > 120){
+      lastFormulaAt = now;
+      showFormula(numTex(free.px), numTex(free.py), numTex(free.px), numTex(free.py),
+        !showTraj ? "x、y 都是固定值，P 是一個點"
+          : (freeMode===1 ? "0 ≤ x ≤ 1，0 ≤ y ≤ 1" : "0 ≤ x ≤ 1，−1 ≤ y ≤ 1"));
+    }
+  }
+
+  // 勾選狀態同步到勾選框文字、滑桿標籤與提示
+  function syncTrajUI(){
+    trajToggle.checked = showTraj;
+    document.getElementById("traj-range-text").textContent =
+      freeMode===1 ? "0 ≤ y ≤ 1" : "−1 ≤ y ≤ 1";
+    document.getElementById("x-label-text").innerHTML = showTraj
+      ? '拉 <span class="var">x</span>：換一條軌跡'
+      : '拉 <span class="var">x</span>：P 沿 OA 方向移動';
+    document.getElementById("y-label-text").innerHTML = showTraj
+      ? '拉 <span class="var">y</span>：P 沿軌跡走、刷出區域'
+      : '拉 <span class="var">y</span>：P 沿 OB 方向移動';
+    document.getElementById("slider-hint").textContent = !showTraj
+      ? "x、y 都是固定值，P 只是一個點；勾選「顯示軌跡」後，才會出現橘色軌跡線。"
+      : (freeMode===1
+        ? "橘色線段是目前 x 的軌跡；拉 y，P 沿著它走，刷過的區域會留下來。"
+        : "y 可以往上刷到 1、往下刷到 −1，兩邊刷過的區域都會留下來；按「回到起點」清除重刷。");
+  }
+
+  function resetFree(){
+    clearGhost();   // 回到起點（與切換小題）清除殘影，勾選狀態保留
+    free = { px:0.5, py:0, top:0, bottom:0, phase:"idle" };
+    progressBar.style.width = "0%";
+    if (!showTraj){
+      caption.innerHTML = '<span class="hl-teal">x = 0.50</span>、<span class="hl-amber">y = 0.00</span> 都是固定值，所以畫面只有 <span class="hl">P 點</span>。拉 x、y 滑桿移動 P 點；想看 y 在範圍內變動的軌跡，勾選「顯示軌跡」。';
+    } else {
+      caption.innerHTML = freeMode===1
+        ? '橘色線段是 <span class="hl-teal">x = 0.50</span> 的軌跡。拉 x 換一條軌跡，拉 y 讓 <span class="hl">P 沿軌跡走</span>並刷出區域；也可以按播放看雨刷刷一次。'
+        : '橘色線段是 <span class="hl-teal">x = 0.50</span> 的軌跡，y 可以從 0 往上刷到 1、再往下刷到 <span class="hl">−1</span>，刷過的區域都會留下來。也可以按播放看完整過程。';
+    }
+    renderFree(true);
+  }
+
+  function enterFree(){
+    if (sceneRaf) cancelAnimationFrame(sceneRaf);
+    panelTitle.textContent = "自由探索：x、y 兩條滑桿自己拉";
+    actsEl.classList.add("hidden");
+    guidedNav.classList.add("hidden");
+    freeControls.classList.remove("hidden");
+    showTraj = false;   // 每次進自由探索先回到只有 P 點
+    showGhost = false;
+    ghostToggle.checked = false;
+    clearGhost();
+    setFreeMode(1);
+  }
+  function exitFree(){
+    stopPlay();
+    panelTitle.textContent = "分三幕慢慢看：P 點怎麼來的";
+    actsEl.classList.remove("hidden");
+    guidedNav.classList.remove("hidden");
+    freeControls.classList.add("hidden");
+    gotoStep(guidedStep, true);
+  }
+  document.getElementById("btn-to-guided").addEventListener("click", exitFree);
+
+  function setFreeMode(m){
+    freeMode = m;
+    mode1Btn.setAttribute("aria-pressed", m===1 ? "true" : "false");
+    mode2Btn.setAttribute("aria-pressed", m===2 ? "true" : "false");
+    if (m===1){
+      ySlider.min = "0"; ySlider.max = "1";
+      document.getElementById("tick-min").textContent = "y = 0";
+      document.getElementById("tick-mid").textContent = "0.5";
+      document.getElementById("tick-max").textContent = "y = 1";
+    } else {
+      ySlider.min = "-1"; ySlider.max = "1";
+      document.getElementById("tick-min").textContent = "y = −1";
+      document.getElementById("tick-mid").textContent = "y = 0";
+      document.getElementById("tick-max").textContent = "y = 1";
+    }
+    syncTrajUI();
+    stopPlay();
+    resetFree();
+  }
+  mode1Btn.addEventListener("click", function(){ if (freeMode!==1) setFreeMode(1); });
+  mode2Btn.addEventListener("click", function(){ if (freeMode!==2) setFreeMode(2); });
+
+  trajToggle.addEventListener("change", function(){
+    showTraj = trajToggle.checked;
+    stopPlay();
+    free.phase = "manual";
+    progressBar.style.width = "0%";
+    var yr = yRange();
+    caption.innerHTML = showTraj
+      ? '勾選了 <span class="hl-amber">' + yr[0] + ' ≤ y ≤ ' + yr[1] + '</span>：<span class="hl-teal">x = ' + fmt(free.px) + '</span> 固定、y 在範圍內變動，P 點的軌跡就是這條<span class="hl">橘色線段</span>，與 OB 平行。拉 y 看 P 沿軌跡走並刷出區域。'
+      : '取消勾選：x、y 回到固定值，畫面只剩 <span class="hl">P 點</span>，軌跡與刷出區域先藏起來。';
+    syncTrajUI();
+    renderFree(true);
+  });
+
+  ghostToggle.addEventListener("change", function(){
+    showGhost = ghostToggle.checked;
+    if (showGhost){
+      caption.innerHTML = '勾選了 <span class="hl-teal">x 移動軌跡（殘影）</span>：現在拉 x 滑桿，P 點經過的位置會留下<span class="hl-teal">淡色殘影</span>，沿著 OA 方向連成一條痕跡。取消勾選或按「回到起點」清除。';
+      recordGhost();   // 先在目前 P 的位置留第一個殘影
+    } else {
+      clearGhost();
+      caption.innerHTML = '取消勾選：x 移動的殘影已清除。';
+    }
+    renderFree(true);
+  });
+
+  /* 自由探索播放（放慢速度） */
+  var rafId = null, playStart = 0, elapsedBefore = 0, playing = false, lastSeg = -1;
+
+  function timeline(){
+    var segs = [];
+    segs.push({dur:2200, cap:'先固定 <span class="hl-amber">y = 0</span>，x 從 0 到 1，P 點沿著 OA 畫出一條線段。',
+      fn:function(t){ free.phase="x"; free.px=t; free.py=0; free.top=0; free.bottom=0; }});
+    segs.push({dur:700, cap:'這是 y = 0 的線段：從 O 到 A。接下來讓 <span class="hl-amber">y 慢慢變大</span>，整條線段一起往上刷。',
+      fn:function(){ free.phase="hold"; free.px=1; free.py=0; }});
+    segs.push({dur:5200, cap:'y 增加，整條線段往 OB 的方向平移，像雨刷一樣<span class="hl">刷出一片區域</span>。P 點在線段上，x、y 都在變。',
+      fn:function(t, now){
+        free.phase="y"; free.py=t; free.top=t;
+        free.px = 0.5 - 0.5*Math.cos(now/320);
+      }});
+    if (freeMode===2){
+      segs.push({dur:800, cap:'上半部刷滿了（0 ≤ y ≤ 1）。第 (2) 小題再讓 y 從 0 <span class="hl">往下掃到 −1</span>。',
+        fn:function(){ free.phase="hold"; free.py=1; free.top=1; free.px=0.5; }});
+      segs.push({dur:5200, cap:'往下刷：下方多出一塊和上半部一樣大的區域，<span class="hl">面積變成 2 倍</span>。',
+        fn:function(t, now){
+          free.phase="y"; free.top=1; free.py=-t; free.bottom=-t;
+          free.px = 0.5 - 0.5*Math.cos(now/320);
+        }});
+    }
+    segs.push({dur:400, cap: freeMode===1
+        ? '刷滿了！P 點所成的圖形是以 <span class="hl">O、A、A+B、B</span> 為頂點的平行四邊形。拉 x、y 滑桿可以自己再玩一次。'
+        : '刷滿了！區域是以 −B、A−B、A+B、B 為頂點的平行四邊形，<span class="hl">面積是第 (1) 小題的 2 倍</span>。拉 x、y 滑桿可以自己再玩一次。',
+      fn:function(){
+        free.phase="done";
+        free.py = freeMode===1 ? 1 : -1;
+        free.top = 1; free.bottom = freeMode===1 ? 0 : -1; free.px = 0.5;
+      }});
+    return segs;
+  }
+
+  function stopPlay(){
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = null; playing = false; elapsedBefore = 0; lastSeg = -1;
+    btnPlay.textContent = "▶ 播放動畫";
+  }
+  function startPlay(fromStart){
+    if (!showTraj){ showTraj = true; syncTrajUI(); }   // 播放刷區域，自動勾選顯示軌跡
+    if (fromStart){
+      clearGhost();   // 播放從頭開始，先清掉手拉的殘影
+      free = { px:0, py:0, top:0, bottom:0, phase:"idle" };
+      elapsedBefore = 0;
+    }
+    var segs = timeline();
+    var total = segs.reduce(function(s,g){ return s+g.dur; }, 0);
+    playing = true; lastSeg = -1;
+    btnPlay.textContent = "⏸ 暫停";
+    playStart = performance.now();
+    function frame(now){
+      if (!playing) return;
+      var elapsed = elapsedBefore + (now - playStart);
+      if (elapsed >= total){
+        caption.innerHTML = segs[segs.length-1].cap;
+        segs[segs.length-1].fn(1, now);
+        progressBar.style.width = "100%";
+        renderFree(true); stopPlay();
+        btnPlay.textContent = "▶ 再播一次";
+        return;
+      }
+      var acc = 0;
+      for (var j=0;j<segs.length;j++){
+        if (elapsed < acc + segs[j].dur){
+          if (j !== lastSeg){ caption.innerHTML = segs[j].cap; lastSeg = j; }
+          segs[j].fn((elapsed-acc)/segs[j].dur, now);
+          break;
+        }
+        acc += segs[j].dur;
+      }
+      progressBar.style.width = (elapsed/total*100) + "%";
+      renderFree(false);
+      rafId = requestAnimationFrame(frame);
+    }
+    rafId = requestAnimationFrame(frame);
+  }
+
+  btnPlay.addEventListener("click", function(){
+    if (playing){
+      elapsedBefore += performance.now() - playStart;
+      playing = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      btnPlay.textContent = "▶ 繼續播放";
+    } else if (elapsedBefore > 0 && free.phase !== "done"){
+      startPlay(false);
+    } else {
+      startPlay(true);
+    }
+  });
+  document.getElementById("btn-replay").addEventListener("click", function(){
+    stopPlay(); startPlay(true);
+  });
+  document.getElementById("btn-reset").addEventListener("click", function(){
+    stopPlay(); resetFree();
+  });
+
+  xSlider.addEventListener("input", function(){
+    stopPlay();
+    free.phase = "manual";
+    free.px = parseFloat(xSlider.value);
+    recordGhost();   // 勾了殘影時，P 經過的位置留下來
+    var yr = yRange();
+    caption.innerHTML = showTraj
+      ? 'x = <span class="hl-teal">' + fmt(free.px) + '</span>：橘色線段就是這條軌跡，' +
+        'y 從 ' + yr[0] + ' 到 ' + yr[1] + '，與 OB 平行。P 點現在在 y = <span class="hl">' + fmt(free.py) + '</span> 的位置，拉 y 看它沿軌跡走。'
+      : '<span class="hl-teal">x = ' + fmt(free.px) + '</span>、<span class="hl-amber">y = ' + fmt(free.py) + '</span> 都是固定值，<span class="hl">P 只是一個點</span>。拉 y 看它往 OB 方向移動。';
+    if (showGhost) caption.innerHTML += '淡色殘影是 P 剛剛經過的位置。';
+    progressBar.style.width = "0%";
+    renderFree(true);
+  });
+
+  ySlider.addEventListener("input", function(){
+    stopPlay();
+    free.phase = "manual";
+    free.py = parseFloat(ySlider.value);
+    if (showTraj && free.py > free.top) free.top = free.py;
+    if (showTraj && free.py < free.bottom) free.bottom = free.py;
+    var msg = showTraj
+      ? 'y = <span class="hl-amber">' + fmt(free.py) + '</span>：P 沿著 x = ' + fmt(free.px) +
+        ' 的軌跡移動，已經刷過 <span class="hl">' + brushedText() + '</span>。'
+      : '<span class="hl-teal">x = ' + fmt(free.px) + '</span>、<span class="hl-amber">y = ' + fmt(free.py) + '</span> 都是固定值，<span class="hl">P 只是一個點</span>，還沒有軌跡。勾選「顯示軌跡」後，y 在範圍內變動才會出現橘色線段。';
+    if (!showTraj){
+      // 沒勾只移動 P 點，不刷區域
+    } else if (freeMode===1 && free.top >= 1){
+      msg += '刷滿了，是平行四邊形 O、A、A+B、B。';
+    } else if (freeMode===2 && free.top >= 1 && free.bottom <= -1){
+      msg += '兩邊都刷滿了，總面積是第 (1) 小題的 2 倍。';
+    } else if (freeMode===2 && free.top >= 1){
+      msg += '上半部刷滿了，再把 y 往下刷到 −1。';
+    } else if (freeMode===2 && free.bottom <= -1){
+      msg += '下半部刷滿了，再把 y 往上刷到 1。';
+    }
+    caption.innerHTML = msg;
+    progressBar.style.width = "0%";
+    renderFree(true);
+  });
+
+  /* ---------- 初始化 ---------- */
+  gotoStep(0, true);
+
+  /* ---------- LaTeX 排版 ---------- */
+  if (window.renderMathInElement){
+    [viewUnit, viewVector].forEach(function(root){
+      renderMathInElement(root, {
+        delimiters: [{left:"\\(", right:"\\)", display:false}],
+        throwOnError: false,
+        trust: true,
+        strict: false,
+        macros: VEC_MACROS
+      });
+    });
+    // 公式區是動態渲染的，重新顯示目前步驟確保用 KaTeX
+    var st = STEPS[guidedStep];
+    showFormula(st.cx, st.cy, st.cxP, st.cyP, st.range);
+  } else {
+    [viewUnit, viewVector].forEach(function(root){
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode: function(n){
+          return /SCRIPT|STYLE/.test(n.parentNode.nodeName)
+            ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      var nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(function(n){
+        if (n.nodeValue.indexOf("\\") === -1) return;
+        n.nodeValue = n.nodeValue
+          .replace(/\\vecs?\{([A-Za-z0-9]+)\}/g, function(m,g){return g.split("").join("\u20d7")+"\u20d7";})
+          .replace(/\\vecs?\s*([a-z])/g, "$1\u20d7")
+          .replace(/\\(?:left|right)/g, "")
+          .replace(/\\begin\{pmatrix\}/g, "(")
+          .replace(/\\end\{pmatrix\}/g, ")")
+          .replace(/\\\\/g, "；")
+          .replace(/&/g, "，")
+          .replace(/\\cdot/g, "·")
+          .replace(/\\perp/g, "⊥")
+          .replace(/\\parallel/g, "∥")
+          .replace(/\\pm/g, "±")
+          .replace(/\\sqrt\{([^{}]+)\}/g, "√($1)")
+          .replace(/\\iff/g, "⇔")
+          .replace(/\\theta/g, "θ")
+          .replace(/\\cos/g, "cos")
+          .replace(/\^\{?\\circ\}?/g, "°")
+          .replace(/\\le/g, "≤")
+          .replace(/\\times/g, "×")
+          .replace(/\\det/g, "det")
+          .replace(/\\,/g, "")
+          .replace(/\\[dt]?frac\{([^{}]+)\}\{([^{}]+)\}/g, "($1)/($2)")
+          .replace(/\\[()]/g, "");
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -826,7 +826,32 @@ mjx-container>svg{max-width:100%;height:auto}
 <section class="slide" aria-label="函數的平移規則">
   <span class="tag">重點 3 · 平移規則</span>
   <h2>函數的平移規則</h2>
-  <p class="lede">上一頁我們搬頂點；這一頁看函數式怎麼寫。都從 \(f(x)=x^2\)（頂點 \((0,\,0)\)）出發。</p>
+  <p class="lede">上一頁我們搬頂點；這一頁看函數式怎麼寫。先從已經會的頂點式觀察，不要急著背規則。</p>
+
+  <div class="rule-sec">
+    <h3>先觀察：頂點式平移後，式子哪裡變了？</h3>
+    <div class="rule-grid">
+      <div class="rule-card">
+        <p class="dir">原來</p>
+        <p class="eq">\(y=3(x-2)^2+5\)</p>
+        <p>頂點 \(V(2,\,5)\)</p>
+      </div>
+      <div class="rule-card">
+        <p class="dir">向右移 2、向下移 3</p>
+        <p class="eq">\(y=3(x-4)^2+2\)</p>
+        <p>新頂點 \(V'(4,\,2)\)</p>
+      </div>
+    </div>
+    <ul class="tight">
+      <li>括號裡：\((x-2)\rightarrow(x-4)\)，\(x\) 的部分多減了 \(2\)。頂點的 \(x\) 坐標由 \(2\) 變成 \(4\)，括號裡減的數字也跟著變成 \(4\)。</li>
+      <li>括號外：\(+5\rightarrow+2\)，外面的常數 \(k\) 減少了 \(3\)，正好是向下移的距離。</li>
+    </ul>
+    <p><strong>想一想：</strong>外面的常數 \(k\)，是不是 \(x=h\) 時的頂點 \(y\) 坐標？</p>
+    <button class="btn" data-answer="shiftKThink" aria-expanded="false">看想法</button>
+    <div class="answer" id="shiftKThink">是。把 \(x=4\) 代入 \(y=3(x-4)^2+2\)，得到 \(y=2\)，就是新頂點 \(V'(4,\,2)\) 的 \(y\) 坐標。所以頂點式 \(y=a(x-h)^2+k\) 裡，\(x=h\) 時平方項為 \(0\)，剩下的 \(k\) 就是頂點的 \(y\) 坐標。</div>
+    <p style="margin-top:16px">再看最簡單的 \(f(x)=x^2\)：向右移 \(2\)、向上移 \(3\)，先寫成頂點式 \(y=(x-2)^2+3\)；因為 \((x-2)^2=f(x-2)\)，所以也可以寫回 \(y=f(x-2)+3\)。</p>
+    <div class="concl"><strong>綜整：</strong>\(y=f(x-h)+k\) 就是 \(y=f(x)\) 向右移 \(h\)、向上移 \(k\) 的結果。括號裡的 \(x-h\) 管左右，外面的 \(+k\) 管上下。</div>
+  </div>
 
   <div class="rule-sec">
     <h3>1. 左右平移：把 \(x\) 換成 \(x-h\)</h3>
@@ -931,6 +956,7 @@ mjx-container>svg{max-width:100%;height:auto}
       <label><input type="checkbox" value="上下移符號一致：上移 3 寫 ＋3，下移 2 是 k＝−2，寫 −2。把 k 滑桿上下拉，看頂點和式子一起變。">上下移的符號怎麼看</label>
       <label><input type="checkbox" value="從式子讀平移：y＝(x−2)²＋3，先讀頂點 (2, 3)，就是右移 2、上移 3。括號內是 x−h，括號外加 k。">怎麼從式子讀出平移方向</label>
       <label><input type="checkbox" value="和頂點式的關係：y＝a(x−h)²＋k 的 (h, k) 就是 y＝ax² 平移後的頂點。a 不變，形狀不變，只搬位置。">和頂點式有什麼關係</label>
+      <label><input type="checkbox" value="k 的意義：把 x＝h 代入 y＝a(x−h)²＋k，平方項變成 0，得到 y＝k，所以 k 是 x＝h 時的頂點 y 坐標。">外面的 k 是什麼意思</label>
     </div>
     <button class="btn" data-diag="checks6" data-out="out6">顯示要回頭補的觀念</button>
     <div class="diag-result" id="out6" aria-live="polite"></div>

@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>3-09 向量的內積｜數學簡報</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&amp;family=Noto+Serif+TC:wght@700;900&amp;display=swap" rel="stylesheet" />
+<style>
+  :root{--bg:#f4f6f8}
+  @media (prefers-color-scheme: dark){:root{--bg:#0e1620}}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  a.dot-back{display:inline-block;text-decoration:none}
+  /* ================= 3-09 向量的內積：目錄頁（學習地圖） ================= */
+  #view-dot{--paper:#ffffff;--ink:#17242e;--muted:#5a6b76;--navy:#123a52;
+    --teal:#0e7c86;--teal-soft:#e2f2f3;--amber:#c47a12;--line:#d7e0e6}
+  @media (prefers-color-scheme:dark){
+    #view-dot{--paper:#16222b;--ink:#e8f0f4;--muted:#9db2be;--navy:#9fd3e8;
+      --teal:#3fc1c9;--teal-soft:#17333a;--amber:#f0b45c;--line:#2b3d49}
+  }
+  #view-dot{font-family:"Noto Sans TC",system-ui,sans-serif;color:var(--ink);
+    font-size:18px;line-height:1.65;min-height:100dvh}
+  #view-dot .dot-deck{max-width:1260px;margin:0 auto;padding:18px 16px 64px}
+  #view-dot .dot-back{font:inherit;font-weight:700;font-size:16px;cursor:pointer;min-height:44px;
+    border-radius:999px;border:2px solid var(--teal);background:var(--paper);color:var(--teal);padding:8px 18px}
+  #view-dot .dot-back:hover{background:var(--teal-soft)}
+  #view-dot .edition{font-size:clamp(15px,2vw,19px);font-weight:700;color:var(--teal);
+    letter-spacing:.35em;margin:18px 0 0}
+  #view-dot h1{font-family:"Noto Serif TC",serif;font-weight:900;line-height:1.25;
+    font-size:clamp(32px,5vw,52px);color:var(--navy);margin:8px 0 6px}
+  #view-dot h1 .unit{color:var(--amber)}
+  #view-dot .sub{font-size:clamp(16px,2.3vw,20px);color:var(--muted);max-width:46em;margin:0}
+  #view-dot .sub strong{color:var(--navy)}
+  #view-dot .route-order{font-weight:900;color:var(--navy);font-size:16.5px;margin:16px 0 0}
+  #view-dot .route-order .ro1{color:#0e9aa7}
+  #view-dot .route-order .ro2{color:#e8930c}
+  #view-dot .route-order .ro3{color:#6c5ce7}
+  #view-dot .route-order .ro4{color:#d6336c}
+  @media (prefers-color-scheme:dark){
+    #view-dot .route-order .ro1{color:#3fc1c9}
+    #view-dot .route-order .ro2{color:#f0b45c}
+    #view-dot .route-order .ro3{color:#b3a6ff}
+    #view-dot .route-order .ro4{color:#ff8fab}
+  }
+  #view-dot .board{margin-top:12px;border:10px solid #8a6844;border-radius:18px;padding:24px 24px 28px;
+    color:#f5f2e7;box-shadow:0 14px 34px rgba(10,30,20,.28),inset 0 0 60px rgba(0,0,0,.35);
+    background:
+      radial-gradient(420px 180px at 18% 12%,rgba(255,255,255,.07),transparent 70%),
+      radial-gradient(520px 220px at 82% 88%,rgba(255,255,255,.06),transparent 70%),
+      linear-gradient(155deg,#22473a,#1b382e 58%,#173026);
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #view-dot .board-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 18px;
+    font-weight:900;font-size:16px;color:#ffd93d;margin-bottom:18px}
+  #view-dot .board-head .bh-sub{color:rgba(245,242,231,.78);font-weight:700}
+  #view-dot .board-route{display:grid;align-items:stretch;
+    grid-template-columns:minmax(0,1.18fr) 64px minmax(0,.92fr) 64px minmax(0,1.05fr) 64px minmax(0,1.12fr)}
+  #view-dot .stage-box{--zc:#fff;position:relative;display:flex;flex-direction:column;
+    border:3px solid rgba(245,242,231,.88);
+    border-radius:255px 15px 225px 15px/15px 225px 15px 255px;
+    background:rgba(255,255,255,.045);padding:20px 16px 18px}
+  #view-dot .stage-box.z1{--zc:#7fe3e0;transform:rotate(-.3deg)}
+  #view-dot .stage-box.z2{--zc:#ffc46b;transform:rotate(.3deg)}
+  #view-dot .stage-box.z3{--zc:#c9b8ff;transform:rotate(-.25deg)}
+  #view-dot .stage-box.z4{--zc:#ffb3c1;transform:rotate(.25deg)}
+  #view-dot .stage-head{text-align:center;padding:4px 2px 2px}
+  #view-dot .step-badge{display:inline-block;background:var(--zc);color:#173026;font-weight:900;
+    font-size:14.5px;letter-spacing:.08em;border-radius:999px;padding:2px 14px}
+  #view-dot .stage-head h2{font-family:"Noto Serif TC",serif;font-size:clamp(20px,2vw,26px);white-space:nowrap;
+    font-weight:900;line-height:1.35;color:var(--zc);margin:8px 0 0;
+    text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;
+    text-decoration-color:rgba(255,217,61,.75)}
+  #view-dot .stage-desc{font-size:15px;font-weight:700;color:rgba(245,242,231,.88);margin:8px 0 0}
+  #view-dot .main-formula{background:rgba(255,255,255,.09);border-radius:12px;
+    padding:10px 8px;margin-top:12px;text-align:center;font-size:clamp(17px,1.9vw,21px);
+    font-weight:700;color:#ffd93d;line-height:1.5}
+  #view-dot .main-formula .note{display:block;font-size:13.5px;font-weight:700;
+    color:rgba(245,242,231,.82);margin-top:4px}
+  #view-dot .branch-list{flex:1;margin-top:14px;border-top:2.5px dashed rgba(245,242,231,.45);
+    padding-top:14px;display:flex;flex-direction:column;justify-content:space-evenly}
+  #view-dot .branch-cap{font-size:13.5px;font-weight:900;letter-spacing:.1em;
+    color:rgba(245,242,231,.65);text-align:center;margin:0 0 10px}
+  #view-dot .branch{display:flex;align-items:flex-start;gap:11px;
+    background:rgba(255,255,255,.06);border:2.5px solid var(--zc);
+    border-radius:225px 14px 255px 14px/14px 255px 14px 225px;padding:10px 13px}
+  #view-dot .sub-no{flex:none;background:var(--zc);color:#173026;font-weight:900;font-size:13.5px;
+    border-radius:999px;padding:1px 10px;margin-top:3px}
+  #view-dot .sub-text{flex:1;min-width:0}
+  #view-dot .branch b{display:block;font-size:18px;font-weight:900;line-height:1.4;color:#f5f2e7}
+  #view-dot .branch .mm-desc{display:block;font-size:14.5px;color:rgba(245,242,231,.85);line-height:1.55;margin-top:2px}
+  #view-dot .branch .mm-desc .katex{font-size:1.12em}
+  #view-dot .sub-arrow{text-align:center;color:rgba(245,242,231,.4);font-size:17px;font-weight:900;line-height:1.5}
+  #view-dot .caution{border:2.5px dashed #ffd93d;border-radius:14px;padding:10px 14px;
+    color:#ffe9a8;font-size:15px;font-weight:700;line-height:1.6}
+  #view-dot .caution .cap{color:#ffd93d;font-weight:900}
+  #view-dot .main-formula .pre{display:block;font-size:15px;font-weight:700;
+    color:rgba(245,242,231,.88);margin-bottom:2px}
+  #view-dot .pentagon-fig{display:block;width:100%;max-width:262px;height:auto;margin:6px auto 2px}
+  #view-dot .pentagon-fig text{font-family:"Noto Sans TC",sans-serif;font-size:17px;font-weight:900;fill:#f5f2e7}
+  #view-dot .proj-formula{font-size:1.14em}
+  #view-dot .main-formula .katex{font-size:1.1em}
+  #view-dot .caution .katex{font-size:1.12em}
+  /* 向量箭頭（KaTeX 以 SVG 繪製）跟著公式文字顏色，確保在深綠黑板上看得見 */
+  #view-dot .katex svg{fill:currentColor;stroke:currentColor}
+  #view-dot .stage-arrow{margin-top:64px;text-align:center;padding:0 2px}
+  #view-dot .arrow-why{display:block;font-size:14.5px;font-weight:900;color:#ffd93d;line-height:1.55;transform:rotate(-2deg)}
+  #view-dot .arrow-line{display:block;font-size:42px;line-height:1.15;color:rgba(245,242,231,.55)}
+  #view-dot .soon-note{color:var(--muted);font-size:15.5px;font-weight:700;margin:16px 2px 0}
+  @media (max-width:1020px){
+    #view-dot .board{border-width:7px;padding:18px 14px 22px}
+    #view-dot .board-route{grid-template-columns:1fr}
+    #view-dot .stage-arrow{margin:10px auto 6px}
+    #view-dot .arrow-why br{display:none}
+    #view-dot .arrow-line{transform:rotate(90deg);font-size:36px}
+    #view-dot .stage-head h2{font-size:26px}
+    #view-dot .main-formula{font-size:20px}
+  }
+  @media print{
+    #view-dot .board{box-shadow:none}
+    #view-dot .dot-back{display:none}
+  }
+</style>
+</head>
+<body>
+  <!-- ================= 3-09 向量的內積：目錄頁（學習地圖） ================= -->
+  <section id="view-dot" aria-label="3-09 向量的內積目錄頁">
+    <div class="dot-deck">
+      <a class="dot-back" href="index.html">← 單元目錄</a>
+      <p class="edition">第 三 冊</p>
+      <h1><span class="unit">3-09</span> 向量的內積</h1>
+      <p class="sub">這是本單元的學習地圖：照著 <strong>1 → 2 → 3 → 4</strong> 的順序走，先學內積的定義，馬上用它判垂直，再整理運算性質，最後拿來解外心、垂心與正射影。</p>
+      <p class="route-order">學習順序：<span class="ro1">1 內積的定義</span> → <span class="ro2">2 小應用：垂直</span> → <span class="ro3">3 內積的性質</span> → <span class="ro4">4 內積的應用</span></p>
+
+      <div class="board">
+        <div class="board-head"><span>▶ 從第 1 站開始，照著箭頭順序走</span><span class="bh-sub">每個大框下面，是這一站的分支重點 ↓</span></div>
+        <div class="board-route">
+
+          <article class="stage-box z1">
+            <div class="stage-head">
+              <span class="step-badge">第 1 站</span>
+              <h2>內積的定義</h2>
+              <div class="main-formula">\(\vecs{a}\cdot\vec{b}=|\vecs{a}|\,|\vec{b}|\cos\theta\)
+                <span class="note">\(\theta\) 是 \(\vecs{a}\)、\(\vec{b}\) 的夾角，\(0^\circ\le\theta\le180^\circ\)</span>
+              </div>
+            </div>
+            <div class="branch-list">
+              <p class="branch-cap">這一站的重點</p>
+              <div class="branch">
+                <span class="sub-no">1-1</span>
+                <span class="sub-text"><b>給定長度、夾角，求內積</b>
+                <span class="mm-desc">直接代入定義：兩長度相乘，再乘 \(\cos\theta\)</span></span>
+              </div>
+              <div class="sub-arrow" aria-hidden="true">↓</div>
+              <div class="branch">
+                <span class="sub-no">1-2</span>
+                <span class="sub-text"><b>給定內積、長度，反求夾角</b>
+                <span class="mm-desc">先求 \(\cos\theta=\dfrac{\vecs{a}\cdot\vec{b}}{|\vecs{a}|\,|\vec{b}|}\)，再求 \(\theta\)</span></span>
+              </div>
+              <div class="sub-arrow" aria-hidden="true">↓</div>
+              <div class="branch">
+                <span class="sub-no">1-3</span>
+                <span class="sub-text"><b>內積的幾何意義</b>
+                <span class="mm-desc">
+                  <svg class="pentagon-fig" viewBox="0 0 280 172" role="img" aria-label="任意五邊形 ABCDE，AB 為底邊並向兩邊延長，C' 是 C 在直線 AB 上的投影點">
+                    <defs>
+                      <marker id="pent-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7fe3e0"/></marker>
+                    </defs>
+                    <line x1="14" y1="138" x2="266" y2="138" stroke="rgba(245,242,231,.55)" stroke-width="2" stroke-dasharray="7 6"/>
+                    <polygon points="58,138 168,138 222,62 148,28 42,58" fill="rgba(127,227,224,.09)" stroke="#f5f2e7" stroke-width="3" stroke-linejoin="round"/>
+                    <line x1="58" y1="138" x2="214" y2="66" stroke="#7fe3e0" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#pent-arrow)"/>
+                    <line x1="222" y1="62" x2="222" y2="138" stroke="#ffc46b" stroke-width="2.5" stroke-dasharray="6 5"/>
+                    <polyline points="208,138 208,124 222,124" fill="none" stroke="#ffc46b" stroke-width="2.5"/>
+                    <line x1="58" y1="138" x2="168" y2="138" stroke="#ffd93d" stroke-width="5" stroke-linecap="round"/>
+                    <circle cx="58" cy="138" r="4" fill="#ffd93d"/><circle cx="168" cy="138" r="4" fill="#ffd93d"/>
+                    <circle cx="222" cy="62" r="4" fill="#ffc46b"/><circle cx="222" cy="138" r="4" fill="#ffc46b"/>
+                    <text x="46" y="162">A</text><text x="160" y="162">B</text>
+                    <text x="232" y="60">C</text><text x="141" y="20">D</text><text x="20" y="56">E</text>
+                    <text x="228" y="162">C′</text>
+                  </svg>
+                  判斷 \(\vec{AB}\cdot\vec{AC}\) 的幾何意義<br>（\(C'\) 是 \(C\) 在直線 \(AB\) 上的投影點）
+                </span></span>
+              </div>
+              <div class="sub-arrow" aria-hidden="true">↓</div>
+              <div class="branch">
+                <span class="sub-no">1-4</span>
+                <span class="sub-text"><b>座標表示法的向量內積</b>
+                <span class="mm-desc">\(\vecs{a}=(x_1,y_1)\)、\(\vec{b}=(x_2,y_2)\) 時，<br>\(\vecs{a}\cdot\vec{b}=x_1x_2+y_1y_2\)</span></span>
+              </div>
+            </div>
+          </article>
+
+          <div class="stage-arrow" aria-hidden="true">
+            <span class="arrow-why">馬上應用</span>
+            <span class="arrow-line">➜</span>
+          </div>
+
+          <article class="stage-box z2">
+            <div class="stage-head">
+              <span class="step-badge">第 2 站</span>
+              <h2>小應用：垂直</h2>
+              <div class="main-formula"><span class="pre">兩非零向量 \(\vecs{a}\)、\(\vec{b}\)：</span>\(\vecs{a}\perp\vec{b}\iff\vecs{a}\cdot\vec{b}=0\)<span class="note">（\(\cos90^\circ=0\)）</span></div>
+            </div>
+            <div class="branch-list">
+              <p class="branch-cap">這一站的重點</p>
+              <div class="branch">
+                <span class="sub-no">2-1</span>
+                <span class="sub-text"><b>判斷垂直的方法</b>
+                <span class="mm-desc">算內積，看是否為 \(0\)；用座標算就是看 \(x_1x_2+y_1y_2\) 是否為 \(0\)</span></span>
+              </div>
+            </div>
+          </article>
+
+          <div class="stage-arrow" aria-hidden="true">
+            <span class="arrow-why">整理<br>運算規則</span>
+            <span class="arrow-line">➜</span>
+          </div>
+
+          <article class="stage-box z3">
+            <div class="stage-head">
+              <span class="step-badge">第 3 站</span>
+              <h2>內積的性質</h2>
+              <p class="stage-desc">內積可以像乘法一樣展開，但不是全部都像</p>
+            </div>
+            <div class="branch-list">
+              <p class="branch-cap">這一站的重點</p>
+              <div class="branch">
+                <span class="sub-no">3-1</span>
+                <span class="sub-text"><b>自己跟自己內積</b>
+                <span class="mm-desc">\(\vecs{a}\cdot\vecs{a}=|\vecs{a}|^2\)</span></span>
+              </div>
+              <div class="sub-arrow" aria-hidden="true">↓</div>
+              <div class="branch">
+                <span class="sub-no">3-2</span>
+                <span class="sub-text"><b>交換律與分配律</b>
+                <span class="mm-desc">\(\vecs{a}\cdot\vec{b}=\vec{b}\cdot\vecs{a}\)<br>
+                \(\vecs{a}\cdot(\vec{b}+\vecs{c})=\vecs{a}\cdot\vec{b}+\vecs{a}\cdot\vecs{c}\)<br>
+                \((k\vecs{a})\cdot\vec{b}=k(\vecs{a}\cdot\vec{b})\)</span></span>
+              </div>
+              <div class="sub-arrow" aria-hidden="true">↓</div>
+              <div class="caution"><span class="cap">【小心】</span>沒有結合律：\((\vecs{a}\cdot\vec{b})\vecs{c}\) 一般不等於 \(\vecs{a}(\vec{b}\cdot\vecs{c})\)；也不能約分：\(\vecs{a}\cdot\vec{b}=\vecs{a}\cdot\vecs{c}\) 推不出 \(\vec{b}=\vecs{c}\)。</div>
+            </div>
+          </article>
+
+          <div class="stage-arrow" aria-hidden="true">
+            <span class="arrow-why">用性質<br>推導</span>
+            <span class="arrow-line">➜</span>
+          </div>
+
+          <article class="stage-box z4">
+            <div class="stage-head">
+              <span class="step-badge">第 4 站</span>
+              <h2>內積的應用</h2>
+              <p class="stage-desc">把幾何條件寫成內積的等式</p>
+            </div>
+            <div class="branch-list">
+              <p class="branch-cap">這一站的重點</p>
+              <div class="branch">
+                <span class="sub-no">4-1</span>
+                <span class="sub-text"><b>外心、垂心</b>
+                <span class="mm-desc">外心 \(O\)：\(\vec{AO}\cdot\vec{AB}=\dfrac{1}{2}|\vec{AB}|^2\)（對 \(BC\)、\(CA\) 兩邊同理）<br>
+                垂心 \(H\)：\(\vec{AH}\cdot\vec{AB}=\vec{AH}\cdot\vec{AC}\)<br>\(=\vec{AB}\cdot\vec{AC}\)</span></span>
+              </div>
+              <div class="sub-arrow" aria-hidden="true">↓</div>
+              <div class="branch">
+                <span class="sub-no">4-2</span>
+                <span class="sub-text"><b>正射影</b>
+                <span class="mm-desc">\(\vec{b}\) 在 \(\vecs{a}\) 上的正射影向量<br><span class="proj-formula">\(=\left(\dfrac{\vecs{a}\cdot\vec{b}}{|\vecs{a}|^2}\right)\vecs{a}\)</span><br>
+                正射影長 <span class="proj-formula">\(=\dfrac{|\vecs{a}\cdot\vec{b}|}{|\vecs{a}|}\)</span></span></span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+      <p class="soon-note">各站的內容頁製作中，先看全貌、知道順序與自己走到哪裡。</p>
+    </div>
+  </section>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+  /* 向量符號：初版 \overrightarrow 長箭頭，3-08、3-09 與範例 12 全站統一。
+     \vec（雙字母與高字母）與 \vecs（a、c 等矮字母）皆展開為 \overrightarrow。 */
+  var VEC_MACROS = {"\\vec":"\\overrightarrow{#1}","\\vecs":"\\overrightarrow{#1}"};
+  var root=document.getElementById("view-dot");
+  if (window.renderMathInElement){
+    renderMathInElement(root,{delimiters:[{left:"\\(",right:"\\)",display:false}],throwOnError:false,trust:true,strict:false,macros:VEC_MACROS});
+  } else {
+    var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null);
+    var nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function(n){
+      if(n.nodeValue.indexOf("\\")===-1) return;
+      n.nodeValue=n.nodeValue
+        .replace(/\\vecs?\{([A-Za-z0-9]+)\}/g,function(m,g){return g.split("").join("⃗")+"⃗";})
+        .replace(/\\vecs?\s*([a-z])/g,"$1⃗")
+        .replace(/\\(?:left|right)/g,"")
+        .replace(/\\cdot/g,"·").replace(/\\perp/g,"⊥").replace(/\\iff/g,"⇔")
+        .replace(/\\theta/g,"θ").replace(/\\cos/g,"cos")
+        .replace(/\^\{?\\circ\}?/g,"°").replace(/\\le/g,"≤").replace(/\\times/g,"×")
+        .replace(/\\,/g,"")
+        .replace(/\\[dt]?frac\{([^{}]+)\}\{([^{}]+)\}/g,"($1)/($2)")
+        .replace(/\\[()]/g,"");
+    });
+  }
+})();
+</script>
+</body>
+</html>
